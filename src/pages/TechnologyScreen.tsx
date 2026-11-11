@@ -46,38 +46,35 @@ export default function TechnologyScreen() {
     <>
       {/* hero */}
       <section className="relative overflow-hidden">
-        <Container className="relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-24">
+        <Container className="relative grid items-center gap-8 py-14 sm:py-20 lg:grid-cols-[1fr_1fr] lg:gap-10 lg:py-20">
           <div>
             <Reveal><Eyebrow>Technology</Eyebrow></Reveal>
             <Reveal delay={90}>
-              <h1 className="mt-3 font-franklin text-[36px] font-semibold leading-[1.12] sm:text-[48px] lg:text-[54px]">
-                Technology That Brings Better Healthcare <span className="text-gradient">Closer</span>
+              <h1 className="mt-3 max-w-[560px] font-franklin text-[32px] font-medium leading-[1.2] sm:text-[38px] lg:text-[44px]">
+                Technology That Brings<br />Better Healthcare <span className="text-gradient">Closer</span>
               </h1>
             </Reveal>
             <Reveal delay={180}>
-              <p className="mt-6 max-w-[560px] text-[16px] leading-[1.75] sm:text-[17.5px]">
+              <p className="mt-5 max-w-[520px] text-[14px] leading-[1.9] sm:text-[15px]">
                 From connected health devices and intelligent data systems to AI-powered health hubs, Telth brings together the technology and infrastructure needed to make healthcare more connected, proactive and accessible.
               </p>
-              <p className="mt-5 font-franklin text-[17px] font-semibold text-ink">Connected technology. Human care. Real-world impact.</p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Btn to={ROUTES.technologyDevices}>Explore Telth Devices</Btn>
-                <Btn to={ROUTES.healthConnect} variant="ghost">Explore Telth HealthGuard AI</Btn>
-              </div>
+              <p className="mt-3 font-open text-[13px] font-normal text-teal-600">Connected technology. Human care. Real-world impact.</p>
             </Reveal>
           </div>
           <Reveal dir="zoom" delay={150}>
-            <div className="mx-auto w-full max-w-[680px]">
+            <div className="mx-auto w-full max-w-[620px]">
               <img src={technologyHero} alt="TELTH connected health hub and diagnostic devices" className="aspect-[16/10] w-full object-contain" />
             </div>
           </Reveal>
         </Container>
 
-        <Container className="relative pb-14 sm:pb-20">
-          <div className="grid grid-cols-2 gap-4 rounded-[24px] border border-slate-100 bg-white p-5 shadow-card sm:p-8 lg:grid-cols-4">
+        <Container className="relative pb-12 sm:pb-16">
+          <div className="grid grid-cols-2 gap-4 border-y border-slate-200 py-5 sm:grid-cols-4 sm:py-6">
             {STATS.map((s, i) => (
               <Reveal key={s.b} delay={i * 90} className="text-center">
-                <p className="font-franklin text-[34px] font-bold text-brand sm:text-[44px]">{s.v}</p>
-                <p className="text-[12.5px] font-semibold uppercase tracking-wide text-muted sm:text-[13px]">{s.a} {s.b}</p>
+                <p className="inline font-franklin text-[25px] font-normal leading-none text-brand sm:text-[28px]">{s.v}</p>
+                {s.a && <span className="ml-1 text-[11px] font-normal text-teal-600">{s.a}</span>}
+                <p className="mt-1 text-[10px] font-normal text-slate-500 sm:text-[11px]">{s.b}</p>
               </Reveal>
             ))}
           </div>
@@ -133,31 +130,31 @@ export default function TechnologyScreen() {
       </Section>
       {/* real-world deployment */}
       <Section id="real-world-deployment"><Container>
-          <SectionTitle center eyebrow="Real-World Deployment" title="Bringing Telth Technology Into Communities" text="Telth provides the technology, infrastructure and connected-care models that enable entrepreneurs and healthcare partners to bring modern healthcare closer to the communities they serve." />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {DEPLOY.map((d, i) => (
-              <Reveal key={d.tag} delay={(i % 3) * 80} className="h-full">
-                <article className="card-hover h-full overflow-hidden rounded-[16px] border border-slate-200 bg-white shadow-[0_2px_8px_rgba(15,23,42,.07)]">
-                  <div className={`img-zoom relative overflow-hidden ${i < 3 ? "aspect-[1.85/1]" : "aspect-[2.15/1]"}`}>
-                    <img src={d.img} alt={d.tag} loading="lazy" className="h-full w-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/10 to-transparent" />
-                    <p className="absolute bottom-3 left-4 font-franklin text-[14px] font-semibold text-white">{d.tag}</p>
-                  </div>
-                  <div className="p-4 sm:p-5">
-                    <h3 className="text-[14px] font-semibold leading-snug text-brand">{d.title}</h3>
-                    <p className="mt-2 text-[12px] leading-[1.65] text-slate-600">{d.text}</p>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
+        <SectionTitle center eyebrow="Real-World Deployment" title="Bringing Telth Technology Into Communities" text="Telth provides the technology, infrastructure and connected-care models that enable entrepreneurs and healthcare partners to bring modern healthcare closer to the communities they serve." />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {DEPLOY.map((d, i) => (
+            <Reveal key={d.tag} delay={(i % 3) * 80} className="h-full">
+              <article className="card-hover h-full overflow-hidden rounded-[16px] border border-slate-200 bg-white shadow-[0_2px_8px_rgba(15,23,42,.07)]">
+                <div className={`img-zoom relative overflow-hidden ${i < 3 ? "aspect-[1.85/1]" : "aspect-[2.15/1]"}`}>
+                  <img src={d.img} alt={d.tag} loading="lazy" className="h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/10 to-transparent" />
+                  <p className="absolute bottom-3 left-4 font-franklin text-[14px] font-semibold text-white">{d.tag}</p>
+                </div>
+                <div className="p-4 sm:p-5">
+                  <h3 className="text-[14px] font-semibold leading-snug text-brand">{d.title}</h3>
+                  <p className="mt-2 text-[12px] leading-[1.65] text-slate-600">{d.text}</p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
       </Section>
 
       {/* technology → care */}
       <Section className="border-y border-slate-100 bg-white py-12 sm:py-14">
         <Container>
-          <SectionTitle center title="From Technology to Real-World Care" text="Telth technology is designed to move beyond screens and devices — connecting people, healthcare professionals, Care Managers and communities through practical care environments." />
+          <SectionTitle center title="From Technology to Real-World Care" text="Telth technology is designed to move beyond screens and devices   connecting people, healthcare professionals, Care Managers and communities through practical care environments." />
           <ol className="mx-auto mt-9 flex max-w-6xl items-start justify-between gap-2 overflow-x-auto pb-2 sm:gap-3">
             {FLOW.map((step, i) => (
               <li key={step.title} className="flex min-w-[118px] flex-1 items-start justify-center gap-1.5 sm:min-w-0 sm:gap-2">

@@ -37,7 +37,7 @@ export default function IntelligentCareEconomyPage() {
                 </Reveal>
                 <Reveal delay={180}>
                   <p className="mt-4 text-[15.5px] leading-[1.8]">
-                    This is not a general marketplace. It is a closed-loop ecosystem designed specifically for healthcare — with trust, consent and clinical governance at its foundation.
+                    This is not a general marketplace. It is a closed-loop ecosystem designed specifically for healthcare   with trust, consent and clinical governance at its foundation.
                   </p>
                 </Reveal>
               </div>

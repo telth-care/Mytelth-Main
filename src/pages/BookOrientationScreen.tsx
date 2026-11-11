@@ -103,7 +103,7 @@ export default function BookOrientationScreen() {
           </Reveal>
           <Reveal delay={180}>
             <p className="mx-auto mt-4 max-w-[680px] text-[15px] leading-[1.75] text-body sm:text-[16.5px]">
-              Tell us what brings you here — and we&apos;ll make sure your enquiry reaches the right team.
+              Tell us what brings you here  and we&apos;ll make sure your enquiry reaches the right team.
             </p>
           </Reveal>
         </div>

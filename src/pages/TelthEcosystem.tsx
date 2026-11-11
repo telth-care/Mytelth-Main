@@ -11,10 +11,10 @@ import suiteGoldRewardsImage from "../assets/Container-1.png";
 import suiteNatlifeImage from "../assets/Container-5.png";
 
 const ORBIT = [
-  { icon: ShoppingBag, title: "T-MART", sub: "E-Commerce Market", pos: "left-0 top-[18%]" },
-    { icon: Smartphone, title: "T-CARE APP", sub: "Book & consult", pos: "left-[22%] top-[58%]" },
-  { icon: Users, title: "CM & CCM", sub: "Coordinate care", pos: "right-[22%] top-[10%]" },
-  { icon: Stethoscope, title: "Physician App", sub: "Consult & manage", pos: "right-0 top-[52%]", to: ROUTES.tdoc },
+  { icon: ShoppingBag, title: "T-MART", sub: "E-Commerce Market", pos: "left-[4%] top-[20%]" },
+  { icon: Smartphone, title: "Patient App", sub: "Book & consult", pos: "left-[24%] top-[48%]" },
+  { icon: Users, title: "CM & CCM", sub: "Coordinate care", pos: "right-[23%] top-[20%]" },
+  { icon: Stethoscope, title: "Physician App", sub: "Consult & manage", pos: "right-[3%] top-[48%]", to: ROUTES.tdoc },
 ];
 
 const PRODUCTS = [
@@ -36,41 +36,42 @@ export default function TelthEcosystem() {
   return (
     <>
       {/* ---------- hero ---------- */}
-      <section className="relative overflow-hidden bg-white">
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-24 h-56 w-[65%] -rotate-3 rounded-[50%] bg-gradient-to-r from-blue-100/90 via-indigo-50/70 to-transparent blur-sm" />
-        <Container className="relative grid items-center gap-8 py-14 sm:py-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] lg:gap-6 lg:py-24">
+      <section className="relative isolate overflow-hidden bg-white">
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-[-12px] left-[-8%] h-32 w-[68%] -rotate-[5deg] rounded-[50%] bg-gradient-to-r from-blue-100/90 via-indigo-50/65 to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-[18px] left-[-5%] h-20 w-[63%] -rotate-[5deg] rounded-[50%] border-b-[18px] border-blue-50/80" />
+        <Container className="relative grid min-h-[570px] items-center gap-4 py-14 sm:min-h-[650px] sm:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] lg:gap-2 lg:py-20">
           <div className="relative z-10">
             <Reveal><p className="font-open text-[15px] font-bold uppercase tracking-[0.14em] text-brand sm:text-[18px]">TELTH Ecosystem</p></Reveal>
             <Reveal delay={90}>
-            <h1 className="mt-6 max-w-[720px] font-franklin text-[42px] font-semibold leading-[1.13] text-slate-900 sm:text-[56px] lg:text-[54px]">
+            <h1 className="mt-6 max-w-[720px] font-franklin text-[34px] font-semibold leading-[1.2] text-slate-900 sm:text-[40px] lg:text-[44px]">
                 One Intelligent Ecosystem.<br />Connected Care.
               </h1>
             </Reveal>
             <Reveal delay={180}>
-              <p className="mt-7 max-w-[620px] text-[17px] leading-[1.75] text-slate-600 sm:text-[20px]">
+              <p className="mt-7 max-w-[600px] text-[15px] leading-[1.65] text-slate-600 sm:text-[17px]">
                 TELTH brings together people, healthcare professionals, connected technologies, care services and health-focused commerce in one coordinated ecosystem designed to support a more connected healthcare journey.
               </p>
             </Reveal>
           </div>
 
           <Reveal dir="zoom" delay={150}>
-            <div className="relative mx-auto aspect-[1.35/1] w-full max-w-[680px]">
-              <div className="absolute inset-[10%] rounded-full bg-violet-300/40 blur-[70px]" />
-              <div className="absolute left-1/2 top-1/2 z-10 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center sm:h-32 sm:w-32">
-                <img src={logo} alt="Telth" className="h-20 w-20 object-contain sm:h-28 sm:w-28" />
+            <div className="relative mx-auto aspect-[1.5/1] w-full max-w-[650px]">
+              <div className="absolute inset-[10%] rounded-full bg-violet-300/50 blur-[65px]" />
+              <div className="absolute left-1/2 top-1/2 z-10 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center sm:h-24 sm:w-24">
+                <img src={logo} alt="Telth" className="h-16 w-16 object-contain sm:h-20 sm:w-20" />
               </div>
               {ORBIT.map((o, i) => {
                 const bubble = (
-                  <div className="rounded-full border border-white/90 bg-violet-200/55 px-2 py-3 text-center shadow-[0_0_35px_12px_rgba(168,85,247,.24)] backdrop-blur-sm transition hover:bg-violet-200/75 sm:px-3 sm:py-4">
-                    <span className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-brand sm:h-10 sm:w-10">
+                  <div className="rounded-full border border-white/90 bg-violet-200/40 px-2 py-3 text-center shadow-[0_0_28px_8px_rgba(168,85,247,.18)] backdrop-blur-sm transition hover:bg-violet-200/75 sm:px-3 sm:py-3">
+                    <span className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-white/80 text-brand sm:h-9 sm:w-9">
                       <o.icon className="h-[18px] w-[18px]" aria-hidden="true" />
                     </span>
                     <p className="mt-1.5 font-franklin text-[12px] font-bold text-slate-700 sm:text-[13px]">{o.title}</p>
                     <p className="text-[10px] leading-tight text-slate-600 sm:text-[11px]">{o.sub}</p>
                   </div>
                 );
-                const position = `absolute z-20 ${o.pos} w-[112px] sm:w-[138px]`;
-                const animation = { animation: `${i % 2 ? "floatAlt" : "float"} ${8 + i}s ease-in-out infinite` };
+                const position = `absolute z-20 ${o.pos} w-[104px] sm:w-[120px]`;
+                const animation = { animation: "none" };
                 return o.to ? (
                   <Link key={o.title} to={o.to} aria-label="Open the T-Doc physician app page" className={`${position} rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand`} style={animation}>
                     {bubble}
@@ -97,7 +98,7 @@ export default function TelthEcosystem() {
                       <span className="shrink-0 font-franklin text-[12px] font-semibold leading-6 text-white/80 [text-shadow:0_1px_4px_rgba(0,0,0,.45)]">{p.n}</span>
                       <span className={`max-w-[70%] rounded-full px-3 py-1 text-right text-[11.5px] font-bold leading-4 text-white shadow-sm ${p.chipCls}`}>{p.chip}</span>
                     </div>
-                  </div>
+                  </div>  
                   <div className="flex flex-1 flex-col p-6 sm:p-7">
                     <h3 className="text-[20px] font-bold leading-snug">{p.title}</h3>
                     <p className="mt-2.5 flex-1 text-[14.5px] leading-[1.7] text-muted">{p.text}</p>

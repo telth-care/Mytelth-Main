@@ -6,8 +6,8 @@ import { ROUTES } from "../lib/links";
 
 export default function ThosV3Page() {
   const capabilities = [
-    { icon: BellRing, title: "Intelligent Care Alerts", text: "Automated flagging of clinical data anomalies — designed to assist care teams in prioritising responses, with human confirmation required." },
-    { icon: ClipboardList, title: "Care Plan Automation", text: "Workflow automation designed to reduce administrative burden in care plan management — always within defined clinical parameters." },
+    { icon: BellRing, title: "Intelligent Care Alerts", text: "Automated flagging of clinical data anomalies   designed to assist care teams in prioritising responses, with human confirmation required." },
+    { icon: ClipboardList, title: "Care Plan Automation", text: "Workflow automation designed to reduce administrative burden in care plan management   always within defined clinical parameters." },
     { icon: Radar, title: "Monitoring Response", text: "Proposed automated responses to remote monitoring data within pre-approved clinical pathways and escalation protocols." },
     { icon: CalendarClock, title: "Scheduling Optimisation", text: "Intelligent scheduling assistance designed to improve care team efficiency and reduce patient waiting times." },
   ];
@@ -24,9 +24,9 @@ export default function ThosV3Page() {
       <section className="bg-white px-5 pb-2 pt-14 sm:px-8 sm:pt-16 lg:pt-20">
         <Container>
           <Reveal className="mx-auto max-w-4xl text-center">
-            <p className="font-open text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-600">THOS V3 — Future</p>
+            <p className="font-open text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-600">THOS V3   Future</p>
             <h1 className="mt-3 font-franklin text-[28px] font-semibold leading-tight text-slate-900 sm:text-[36px]">Automation Where It Is Safe, Useful and Accountable</h1>
-            <p className="mx-auto mt-4 max-w-[820px] text-[14px] leading-6 text-slate-600 sm:text-[15px]">Proposed automation capabilities for specific healthcare workflows — designed only for contexts where autonomy has been validated as safe, useful and subject to clear human accountability.</p>
+            <p className="mx-auto mt-4 max-w-[820px] text-[14px] leading-6 text-slate-600 sm:text-[15px]">Proposed automation capabilities for specific healthcare workflows   designed only for contexts where autonomy has been validated as safe, useful and subject to clear human accountability.</p>
           </Reveal>
         </Container>
       </section>
@@ -39,7 +39,7 @@ export default function ThosV3Page() {
             <Reveal>
               <SectionTitle eyebrow="Potential Applications" title="Purposeful Automation" />
               <p className="mt-5 text-[14px] leading-[1.8] text-slate-600">THOS V3 explores automation only in contexts where it has been rigorously validated, where the benefits clearly outweigh the risks, and where human accountability structures are in place and functioning.</p>
-              <p className="mt-4 text-[14px] leading-[1.8] text-slate-600">This is not a general automation platform. It is a carefully scoped set of proposed capabilities, designed to reduce the administrative burden on healthcare professionals — not to substitute for their clinical judgement.</p>
+              <p className="mt-4 text-[14px] leading-[1.8] text-slate-600">This is not a general automation platform. It is a carefully scoped set of proposed capabilities, designed to reduce the administrative burden on healthcare professionals   not to substitute for their clinical judgement.</p>
             </Reveal>
             <div className="grid gap-3 sm:grid-cols-2">
               {capabilities.map(({ icon: Icon, title, text }, index) => (

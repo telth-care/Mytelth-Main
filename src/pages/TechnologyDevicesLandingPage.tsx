@@ -31,7 +31,7 @@ export default function TechnologyDevicesLandingPage() {
         <Reveal>
           <Eyebrow>TELTH Devices, Gadgets &amp; AI Healthcare Infrastructure</Eyebrow>
           <h1 className="mt-4 font-franklin text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl">Smart Diagnostics.<br />Connected Care.<br />One TELTH Ecosystem.</h1>
-          <p className="mt-5 max-w-xl text-[15px] leading-7 text-slate-600">From 22-parameter portable examinations to AI-connected kiosks, DEXA-enabled hubs and configurable multispecialty medical centers—technology designed to bring care closer to people.</p>
+          <p className="mt-5 max-w-xl text-[15px] leading-7 text-slate-600">From 22-parameter portable examinations to AI-connected kiosks, DEXA-enabled hubs and configurable multispecialty medical centers technology designed to bring care closer to people.</p>
           <div className="mt-5"><Btn to={ROUTES.technologyDevicesExplore} arrow className="!min-h-[42px] !rounded-lg !px-5 !py-2 !text-[13px]">Explore Telth Devices</Btn></div>
         </Reveal>
         <Reveal dir="right"><img src={devicesHero} alt="TELTH AI Health Hub and connected diagnostic infrastructure" className="w-full rounded-2xl object-cover shadow-card" /></Reveal>
@@ -53,7 +53,7 @@ export default function TechnologyDevicesLandingPage() {
         <Reveal delay={90}>
           <Eyebrow>TELTH HealthGuard AI · Powered by THOS</Eyebrow>
           <h2 className="mt-3 font-franklin text-3xl font-semibold text-slate-900 sm:text-4xl">HealthConnect 360</h2>
-          <p className="mt-4 text-[15px] leading-7 text-slate-600">One connected-care experience for wearable health devices, patients, care managers, physicians, and healthcare organizations—designed to bring monitoring insights into coordinated care.</p>
+          <p className="mt-4 text-[15px] leading-7 text-slate-600">One connected-care experience for wearable health devices, patients, care managers, physicians, and healthcare organizations designed to bring monitoring insights into coordinated care.</p>
           <p className="mt-4 font-franklin text-[17px] font-semibold text-slate-900">Connect. Monitor. Coordinate Care.</p>
           <div className="mt-6"><Btn to={ROUTES.healthConnect} arrow>Explore Telth HealthGuard AI</Btn></div>
         </Reveal>

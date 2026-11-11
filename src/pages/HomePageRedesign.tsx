@@ -278,9 +278,8 @@ function Box({
   return (
     <div
       data-on={on}
-      className={`tf-item tf-box flex-none cursor-default rounded-[14px] border border-white/70 bg-[#E6ECF8] ${
-        padded ? "p-[22px]" : "p-4"
-      } ${className}`}
+      className={`tf-item tf-box flex-none cursor-default rounded-[14px] border border-white/70 bg-[#E6ECF8] ${padded ? "p-[22px]" : "p-4"
+        } ${className}`}
     >
       {title && (
         <p className="mb-2.5 pl-1 text-[13.5px] font-medium text-slate-600">{title}</p>
@@ -378,7 +377,7 @@ export default function HomePageRedesign() {
                   Medical science has transformed diagnosis, treatment and disease management. Imaging, laboratory testing, pharmaceuticals, wearables, artificial intelligence and digital health offer unprecedented possibilities. Yet patients still navigate disconnected hospitals, laboratories, pharmacies, specialists and home-care services. Health records may be scattered, preventive care delayed and chronic conditions insufficiently supported between appointments.
                 </p>
                 <p>
-                  The challenge is not simply to invent more technologies; it is to connect appropriate technologies, qualified clinical expertise, relevant information and practical services. TELTH is working to connect what healthcare has left apart—not to replace physicians or hospitals, but to support them through integrated information, intelligent workflows and accessible delivery models.
+                  The challenge is not simply to invent more technologies; it is to connect appropriate technologies, qualified clinical expertise, relevant information and practical services. TELTH is working to connect what healthcare has left apart not to replace physicians or hospitals, but to support them through integrated information, intelligent workflows and accessible delivery models.
                 </p>
               </div>
             </Reveal>
@@ -567,7 +566,7 @@ export default function HomePageRedesign() {
           </Reveal>
           <div className="mx-auto mt-8 flex max-w-max flex-wrap justify-center gap-2 rounded-full border border-white/10 bg-white/[0.06] p-1.5" role="tablist" aria-label="TELTH applications">
             {applications.map(({ label, icon: Icon, tone }, index) => (
-            <button key={label} id={`application-tab-${index}`} type="button" role="tab" aria-selected={activeApplication === index} aria-controls="application-panel" onClick={() => setActiveApplication(index)} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition ${activeApplication === index ? `${applicationThemes[tone as keyof typeof applicationThemes].selectedTab} shadow-lg` : "text-slate-300 hover:bg-white/10 hover:text-white"}`}>
+              <button key={label} id={`application-tab-${index}`} type="button" role="tab" aria-selected={activeApplication === index} aria-controls="application-panel" onClick={() => setActiveApplication(index)} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition ${activeApplication === index ? `${applicationThemes[tone as keyof typeof applicationThemes].selectedTab} shadow-lg` : "text-slate-300 hover:bg-white/10 hover:text-white"}`}>
                 <Icon className="h-4 w-4" aria-hidden="true" />{label}
               </button>
             ))}
@@ -681,7 +680,7 @@ export default function HomePageRedesign() {
                 Build the Future of Connected Healthcare With TELTH
               </h2>
               <p className="mt-5 max-w-[540px] text-[15px] leading-[1.7] text-slate-300 sm:text-[18px]">
-                Explore the TELTH ecosystem, discover our technologies, or connect with us to explore a partnership.
+                Explore the TELTH ecosystem, discover our technologies, and connect with us to explore a partnership.
               </p>
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                 <Btn to={ROUTES.ecosystem} className="!rounded-[12px] !bg-[#2563eb] !px-7 !text-[14px] !shadow-none hover:!bg-[#1d4ed8]">Explore Our Ecosystem</Btn>

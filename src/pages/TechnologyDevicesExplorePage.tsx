@@ -38,7 +38,7 @@ export default function TechnologyDevicesExplorePage() {
         <Reveal>
           <Eyebrow>TELTH Devices, Gadgets &amp; AI Healthcare Infrastructure</Eyebrow>
           <h1 className="mt-4 font-franklin text-4xl font-medium leading-tight text-slate-900 sm:text-5xl">Smart Diagnostics.<br />Connected Care.<br />One TELTH Ecosystem.</h1>
-          <p className="mt-5 max-w-xl text-[15px] leading-7 text-slate-600">From 22-parameter portable examinations to AI-connected kiosks, DEXA-enabled hubs and configurable multispecialty medical centers—technology designed to bring care closer to people.</p>
+          <p className="mt-5 max-w-xl text-[15px] leading-7 text-slate-600">From 22-parameter portable examinations to AI-connected kiosks, DEXA-enabled hubs and configurable multispecialty medical centers technology designed to bring care closer to people.</p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium text-slate-700">{["P3DSC Smart Care", "Care@Home", "Telemedicine", "Connected Diagnostics"].map((label) => <span key={label} className="rounded-full border border-slate-200 px-4 py-2">{label}</span>)}</div>
           <div className="mt-6"><Btn to={ROUTES.enquiry} className="!min-h-[42px] !rounded-lg !px-5 !py-2 !text-[13px]">Request Demo</Btn></div>
         </Reveal>

@@ -19,7 +19,7 @@ const PATH = [
 const THEMES = [
   { icon: Link2, title: "Connected Care Systems", text: "Research into the design and effectiveness of integrated, multi-provider care systems for diverse populations." },
   { icon: Bot, title: "Responsible AI in Healthcare", text: "Investigation of appropriate, safe and accountable applications of AI in clinical and care management contexts." },
-  { icon: Globe2, title: "Global Health Equity", text: "Research addressing how connected healthcare technology may reduce — rather than amplify — inequalities in access to care." },
+  { icon: Globe2, title: "Global Health Equity", text: "Research addressing how connected healthcare technology may reduce   rather than amplify   inequalities in access to care." },
   { icon: BarChart3, title: "Outcomes Measurement", text: "Developing rigorous methodologies for measuring the real-world impact of digital health interventions on patient outcomes." },
   { icon: LockKeyhole, title: "Data Governance", text: "Research into consent models, data rights and governance frameworks appropriate for multi-stakeholder health ecosystems." },
   { icon: Leaf, title: "Prevention & Healthy Ageing", text: "Investigation of technology-enabled preventive care approaches for population-level health improvement." },

@@ -6,7 +6,7 @@ import { ROUTES } from "../lib/links";
 export default function ThosV2Page() {
   return (
     <ThosVersion
-      eyebrow="THOS V2 — Planned"
+      eyebrow="THOS V2   Planned"
       title="From Connected Information to Responsible Insight"
       text="Building from the V1 connected foundation toward responsible clinical intelligence designed with evidence governance, clinical oversight and cross-cultural trust at its core."
       notice={{ tone: "amber", label: "Planned Capability:", text: "THOS V2 represents planned future development. Capabilities described are proposed and subject to research, regulatory review and evidence development before commercial deployment." }}

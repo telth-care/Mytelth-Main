@@ -5,7 +5,7 @@ import { ROUTES } from "../lib/links";
 export default function ThosV4Page() {
   return (
     <ThosVersion
-      eyebrow="THOS V4 — Research Stage"
+      eyebrow="THOS V4   Research Stage"
       title="A Research Horizon for More Adaptive Care"
       text="THOS V4 represents a long-term research horizon not a commercially proposed product. All concepts described are at an early research stage and are subject to rigorous ethics review, evidence development and responsible governance before any commercial consideration."
       notice={{ tone: "amber", label: "Research Stage Not Commercially Proposed:", text: "All THOS V4 concepts are at an early research and exploration stage. Nothing described here is currently available, commercially proposed or near-term planned. Telth is committed to responsible, evidence-grounded development of all advanced capabilities." }}

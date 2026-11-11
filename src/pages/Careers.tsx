@@ -42,7 +42,7 @@ export default function Careers() {
                   At Telth, your work directly contributes to making healthcare more connected, more accessible and more human for individuals and families around the world.
                 </p>
                 <p className="mt-6 text-[15px] leading-[1.8] text-body sm:text-[16px]">
-                  We are a team of people who care — about the quality of what we build, about the people who use it, and about doing the right thing even when it is harder.
+                  We are a team of people who care   about the quality of what we build, about the people who use it, and about doing the right thing even when it is harder.
                 </p>
               </div>
             }

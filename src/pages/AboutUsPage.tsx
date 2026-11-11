@@ -7,7 +7,7 @@ import { IMG } from "../assets/slots";
 import worldMap from "../assets/Map.png";
 
 const PRINCIPLES = [
-  { icon: UserRound, title: "Human-Centered", text: "Every design decision starts with the person receiving care — their needs, dignity and lived experience." },
+  { icon: UserRound, title: "Human-Centered", text: "Every design decision starts with the person receiving care their needs, dignity and lived experience." },
   { icon: Search, title: "Evidence-Aware", text: "Our platform is based on evidence, using responsible language and honestly distinguishing proposed from proven." },
   { icon: Handshake, title: "Collaborative", text: "Telth grows through genuine partnerships with healthcare professionals, organisations and communities." },
   { icon: Globe2, title: "Globally Ambitious", text: "Designed from the outset for multinational, multilingual deployment across diverse healthcare contexts." },
@@ -21,15 +21,15 @@ const LOCATIONS = [
     country: "United States",
     company: "TELTH Holdings Inc.",
     detail: "International strategy, technology collaboration and corporate development.",
-    position: "left-[7%] top-[32%]",
-    card: "left-1/2 top-10 -translate-x-1/2",
+    position: "left-[20%] top-[41%]",
+    card: "left-1/2 top-10 -translate-x-[25%] sm:-translate-x-1/2",
   },
   {
     id: "uk",
     country: "United Kingdom",
     company: "TELTH Healthcare",
     detail: "Regional business development and international collaboration, subject to legal scope.",
-    position: "left-[48%] top-[27%]",
+    position: "left-[46%] top-[28%]",
     card: "left-1/2 top-10 -translate-x-1/2",
   },
   {
@@ -37,8 +37,8 @@ const LOCATIONS = [
     country: "India",
     company: "TELTH Healthcare Pvt. Ltd.",
     detail: "Operational coordination, training, technology initiatives and community market development, including Salem and proposed national engagement in Delhi.",
-    position: "left-[66%] top-[51%]",
-    card: "left-1/2 top-10 -translate-x-1/2",
+    position: "left-[73%] top-[49%]",
+    card: "left-1/2 top-10 -translate-x-[75%] sm:-translate-x-1/2",
   },
 ];
 
