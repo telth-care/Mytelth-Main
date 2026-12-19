@@ -1,7 +1,6 @@
-import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
 import { Cpu, Stethoscope, Globe2, PanelsTopLeft, FlaskConical, Scale } from "lucide-react";
-import { Container, Eyebrow, Reveal, Section, Split } from "../components/ui";
+import { Container, Reveal, Section } from "../components/ui";
 import { IMG } from "../assets/slots";
 import { EXTERNAL } from "../lib/links";
 
@@ -22,90 +21,77 @@ const TEAMS = [
 ];
 
 export default function Careers() {
-  return (
-    <>
-      <PageHero
-        eyebrow="Careers"
-        title="Build Systems of Care That Feel More Human"
-        text="Join a team designing the infrastructure for a more connected, coordinated and human-centered healthcare future across engineering, clinical, research, partnerships and beyond."
-        contentClassName="max-w-[1200px]"
-        titleClassName="lg:text-[46px]"
-      />
+  return <>
+    <div className="mx-auto mt-5 w-full max-w-[1680px] px-5 sm:px-8 lg:px-10">
+      <div style={{ boxShadow: "0 3px 12px rgba(15,23,42,.12), inset 0 2px 10px rgba(15,23,42,.2)" }} className="relative flex min-h-[390px] flex-col items-center justify-center overflow-hidden rounded-[22px] border border-[#f2f2f2] bg-white px-6 py-14 text-center sm:min-h-[405px] sm:px-12">
+        <img src={IMG.blobTR} alt="" aria-hidden="true" className="pointer-events-none absolute -right-5 -top-5 w-24 opacity-80 sm:w-36 lg:w-40" />
+        <img src={IMG.blobDL} alt="" aria-hidden="true" className="pointer-events-none absolute -bottom-5 -left-5 w-24 opacity-80 sm:w-36 lg:w-40" />
+        <Reveal>
+          <p className="font-franklin text-[12px] font-medium uppercase tracking-[0.1em] text-blue-600 underline underline-offset-4">Careers</p>
+          <h1 className="mx-auto mt-7 max-w-[700px] font-franklin text-[32px] font-semibold leading-[1.28] text-black sm:text-[40px]">Build Systems of Care That<br className="hidden sm:block" /> Feel More Human</h1>
+          <p className="mx-auto mt-6 max-w-[1100px] text-[13px] leading-[1.8] text-neutral-500 sm:text-[15px]">Join a team designing the infrastructure for a more connected, coordinated and human-centered healthcare future — across engineering,<br className="hidden xl:block" /> clinical, research, partnerships and beyond.</p>
+        </Reveal>
+      </div>
+    </div>
 
-      <Section>
-        <Container>
-          <Split
-            left={
-              <div className="max-w-xl">
-                <Eyebrow>Why Telth</Eyebrow>
-                <p className="mt-8 text-[15px] leading-[1.8] text-body sm:text-[16px]">
-                  At Telth, your work directly contributes to making healthcare more connected, more accessible and more human for individuals and families around the world.
-                </p>
-                <p className="mt-6 text-[15px] leading-[1.8] text-body sm:text-[16px]">
-                  We are a team of people who care   about the quality of what we build, about the people who use it, and about doing the right thing even when it is harder.
-                </p>
-              </div>
-            }
-            right={
-              <div>
-                <Eyebrow>What We Value</Eyebrow>
-                <ol className="mt-5 space-y-2.5">
-                  {VALUES.map((value, i) => (
-                    <Reveal as="li" key={value} delay={i * 90} dir="right">
-                      <div className="flex min-h-[58px] items-center gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3 sm:px-5">
-                        <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-teal-500 text-[13px] font-bold text-white">{i + 1}</span>
-                        <p className="text-[14px] leading-[1.55] text-body sm:text-[15px]">{value}</p>
-                      </div>
-                    </Reveal>
-                  ))}
-                </ol>
-              </div>
-            }
-            center={false}
-          />
-        </Container>
-      </Section>
-
-      <Section tone="dark" bg={IMG.waveTealWide} className="py-14 sm:py-16">
-        <Container>
-          <div className="mx-auto max-w-4xl text-center">
-            <Eyebrow light center>Teams</Eyebrow>
-            <h2 className="mt-3 font-franklin text-[28px] font-semibold leading-tight !text-white sm:text-[32px]">Where You Might Fit</h2>
-          </div>
-          <div className="mx-auto mt-8 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {TEAMS.map(({ icon: Icon, title, text }) => (
-              <Reveal key={title} className="h-full">
-                <article className="h-full rounded-2xl border border-white/15 bg-white p-5 text-slate-900 shadow-sm sm:p-6">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600"><Icon size={18} /></span>
-                  <h3 className="mt-4 font-franklin text-[15px] font-semibold text-slate-900">{title}</h3>
-                  <p className="mt-2 text-[12px] leading-[1.65] text-slate-500">{text}</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section className="bg-white">
-        <Container>
-          <Reveal>
-            <div className="mx-auto max-w-[820px] py-4 text-center sm:py-8">
-              <Eyebrow center>Equal Opportunity</Eyebrow>
-              <h2 className="mt-3 font-franklin text-[28px] font-semibold leading-tight text-ink sm:text-[32px]">Diversity, Inclusion &amp; Safe Recruitment</h2>
-              <p className="mt-4 text-[14px] leading-[1.8] text-body sm:text-[15px]">
-                Telth is committed to building a diverse and inclusive team. We do not discriminate on the basis of age, disability, gender, race, religion, sexual orientation or any other protected characteristic. We are also committed to safe recruitment practices. Please be cautious of fraudulent job offers purporting to be from Telth.
-              </p>
+    <Section className="bg-white py-16 sm:py-20 lg:pb-20 lg:pt-[176px]">
+      <Container>
+        <div className="mx-auto grid max-w-[1450px] gap-12 lg:grid-cols-2 lg:gap-[72px]">
+          <Reveal className="pt-10">
+            <p className="font-franklin text-[12px] font-medium uppercase tracking-[0.1em] text-blue-600">Why Telth</p>
+            <div className="mt-8 max-w-[660px] space-y-4 text-[13px] leading-[1.8] text-neutral-800 sm:text-[14px]">
+              <p>At Telth, your work directly contributes to making healthcare more connected, more accessible and more human for individuals and families around the world.</p>
+              <p>We are a team of people who care about the quality of what we build, about the people who use it, and about doing the right thing even when it is harder.</p>
             </div>
           </Reveal>
-        </Container>
-      </Section>
+          <Reveal dir="right">
+            <p className="font-franklin text-[12px] font-medium uppercase tracking-[0.1em] text-blue-600">What We Value</p>
+            <ol style={{ display: "grid", rowGap: 14 }} className="mt-8">
+              {VALUES.map((value, i) => <li key={value} style={{ display: "grid", gridTemplateColumns: "28px minmax(0, 1fr)", alignItems: "start", columnGap: 12 }}>
+                <span style={{ display: "flex", width: 28, height: 28, alignItems: "center", justifyContent: "center", borderRadius: 9999, marginTop: 1 }} className="bg-gradient-to-br from-blue-600 to-teal-500 text-[11px] font-bold text-white">{i + 1}</span>
+                <p className="text-[13px] leading-[1.55] text-neutral-800">{value}</p>
+              </li>)}
+            </ol>
+          </Reveal>
+        </div>
+      </Container>
+    </Section>
 
-      <CtaBand
-        title="Interested in Joining Telth?"
-        text="Send us a note about your background and how you'd like to contribute to connected healthcare."
-        bg={IMG.careersCta}
-        primary={{ label: "Join with us", to: EXTERNAL.zohoRecruit }}
-      />
-    </>
-  );
+    <Section className="bg-white py-14 sm:py-16 lg:py-[72px]">
+      <Container>
+        <div className="text-center">
+          <p className="text-center font-franklin text-[12px] font-medium uppercase tracking-[0.1em] text-blue-600">Teams</p>
+          <h2 className="mt-3 font-franklin text-[24px] font-medium leading-tight text-black sm:text-[28px]">Where You Might Fit</h2>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-[1280px] gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {TEAMS.map(({ icon: Icon, title, text }) =>
+            <article key={title} style={{ background: "radial-gradient(ellipse at 50% 75%, #124bb1 0%, #061a40 37%, #000 73%)" }} className="h-full min-h-[298px] overflow-hidden rounded-[14px] px-5 pb-6 pt-5 text-white shadow-sm sm:px-6">
+              <span style={{ display: "flex", width: 38, height: 38, minWidth: 38, alignItems: "center", justifyContent: "center", borderRadius: 10, background: "rgba(255,255,255,.2)" }} className="text-white"><Icon size={19} strokeWidth={1.8} /></span>
+              <h3 className="mt-5 font-franklin text-[14px] font-semibold text-white sm:text-[15px]">{title}</h3>
+              <p className="mt-2 text-[11px] leading-[1.65] text-white sm:text-[12px]">{text}</p>
+            </article>
+          )}
+        </div>
+      </Container>
+    </Section>
+
+    <Section className="bg-white py-12 sm:py-16 lg:py-[72px]">
+      <Container>
+        <Reveal>
+          <div className="mx-auto flex min-h-[310px] max-w-[1450px] flex-col items-center justify-center rounded-[22px] border border-slate-100 bg-white px-6 py-12 text-center shadow-[inset_0_2px_12px_rgba(15,23,42,.16)] sm:min-h-[350px] sm:px-12">
+            <p className="font-franklin text-[12px] font-medium uppercase tracking-[0.1em] text-blue-600">Teams</p>
+            <h2 className="mt-3 font-franklin text-[26px] font-medium leading-tight text-black sm:text-[32px]">Diversity, Inclusion &amp; Safe Recruitment</h2>
+            <p className="mt-6 max-w-[1100px] text-[12px] leading-[1.8] text-neutral-500 sm:text-[14px]">Telth is committed to building a diverse and inclusive team. We do not discriminate on the basis of age, disability, gender, race, religion, sexual<br className="hidden xl:block" /> orientation or any other protected characteristic. We are also committed to safe recruitment practices please be cautious of fraudulent job offers<br className="hidden xl:block" /> purporting to be from Telth.</p>
+          </div>
+        </Reveal>
+      </Container>
+    </Section>
+
+    <CtaBand
+      title="Interested in Joining Telth?"
+      text="Send us a note about your background and how you'd like to contribute to connected healthcare."
+      primary={{ label: "Join with us", to: EXTERNAL.zohoRecruit }}
+      appearance="technology"
+    />
+  </>;
 }

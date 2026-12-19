@@ -11,7 +11,7 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 { font-family: "Libre Franklin", system-ui, sans-serif; color: #0F172A; margin: 0; }
+  h1, h2, h3, h4 { font-family: "LT Superior Serif", "LT Superior", Georgia, serif; color: #0F172A; margin: 0; }
   p { margin: 0; }
   img { max-width: 100%; }
   :focus-visible { outline: 2px solid #0B5FFF; outline-offset: 3px; border-radius: 6px; }
@@ -88,6 +88,21 @@
 .animate-floatGlow {
   animation: floatGlow 2.5s ease-in-out infinite;
 }
+
+@keyframes applicationPhoneEnter {
+  0% { opacity: 0; transform: translate3d(24px, 8px, 0) scale(.96); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.application-phone-enter { animation: applicationPhoneEnter .48s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes responseLinkBreathe { 0%, 100% { opacity: .68; } 50% { opacity: .9; } }
+@keyframes responseNodeFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.response-links { animation: responseLinkBreathe 5s ease-in-out infinite; }
+.response-links-halo { animation-delay: -.8s; }
+.response-node { transform-box: fill-box; transform-origin: center; animation: responseNodeFloat 4s ease-in-out infinite; }
+.response-node-1, .response-node-5 { animation-delay: -.7s; }
+.response-node-2, .response-node-6 { animation-delay: -1.4s; }
+.response-node-3, .response-node-4 { animation-delay: -2.1s; }
 
 /* --- Lane card --- */
 .lane-card {
@@ -188,13 +203,130 @@
 }
 .bg-drift { animation: bgDrift 24s ease-in-out infinite alternate; will-change: transform; transition: opacity .5s ease; }
 
-@keyframes thosArtworkDrift {
-  0%, 100% { transform: scale(1.02) translate3d(0, 0, 0); }
-  50% { transform: scale(1.08) translate3d(-0.8%, 0.5%, 0); }
-}
-.thos-artwork-drift { animation: thosArtworkDrift 18s ease-in-out infinite; will-change: transform; }
 .thos-feature-float { opacity: .82; transform: translateY(0) scale(.99); transition: opacity .18s ease, transform .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease; }
-.thos-feature-active { opacity: 1; transform: translateY(-3px) scale(1.025); border-color: rgba(237, 233, 254, .98); background-color: rgba(255, 255, 255, .68); box-shadow: 0 0 26px rgba(192, 132, 252, .72), 0 0 52px rgba(139, 92, 246, .48), inset 0 0 20px rgba(255, 255, 255, .36); }
+.thos-feature-lit { opacity: 1; transform: none; border-color: rgba(255, 255, 255, .96); background-color: #fff; box-shadow: 0 10px 28px rgba(0, 0, 0, .2), 0 0 18px rgba(147, 197, 253, .28); animation: thosFeatureBlink 1s cubic-bezier(.18, .82, .25, 1) both; }
+.thos-feature-green.thos-feature-lit { box-shadow: 0 10px 28px rgba(0, 0, 0, .2), 0 0 18px rgba(110, 231, 183, .28); }
+@keyframes thosFeatureBlink {
+  0% { opacity: .72; transform: scale(.96); background-color: rgba(255, 255, 255, .4); box-shadow: 0 2px 10px rgba(63, 100, 155, .13); }
+  38% { opacity: 1; transform: scale(1.045); background-color: #fff; box-shadow: 0 14px 34px rgba(0, 0, 0, .25), 0 0 32px rgba(147, 197, 253, .58); }
+  66% { transform: scale(.99); box-shadow: 0 8px 22px rgba(0, 0, 0, .18), 0 0 15px rgba(147, 197, 253, .3); }
+  100% { opacity: 1; transform: scale(1); background-color: #fff; box-shadow: 0 10px 28px rgba(0, 0, 0, .2), 0 0 18px rgba(147, 197, 253, .28); }
+}
+@keyframes thosFeatureBlinkGreen {
+  0% { opacity: .72; transform: scale(.96); background-color: rgba(255, 255, 255, .4); box-shadow: 0 2px 10px rgba(63, 100, 155, .13); }
+  38% { opacity: 1; transform: scale(1.045); background-color: #fff; box-shadow: 0 14px 34px rgba(0, 0, 0, .25), 0 0 32px rgba(110, 231, 183, .58); }
+  66% { transform: scale(.99); box-shadow: 0 8px 22px rgba(0, 0, 0, .18), 0 0 15px rgba(110, 231, 183, .3); }
+  100% { opacity: 1; transform: scale(1); background-color: #fff; box-shadow: 0 10px 28px rgba(0, 0, 0, .2), 0 0 18px rgba(110, 231, 183, .28); }
+}
+.thos-feature-green.thos-feature-lit { animation-name: thosFeatureBlinkGreen; }
+@media (prefers-reduced-motion: reduce) {
+  .thos-feature-lit { animation: none; opacity: 1; transform: none; background-color: #fff; }
+}
+
+@keyframes homeHeroMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  margin-left: -49vw;
+  animation: homeHeroMarquee 18s linear infinite;
+  will-change: transform;
+}
+.hero-marquee-group { display: flex; flex: 0 0 auto; gap: 14px; padding-right: 14px; }
+.hero-marquee-slide { position: relative; }
+@media (min-width: 640px) {
+  .hero-marquee-track { margin-left: -40vw; }
+  .hero-marquee-group { gap: 16px; padding-right: 16px; }
+}
+@media (min-width: 1024px) {
+  .hero-marquee-track { margin-left: -27vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track { animation: none; margin-left: 0; }
+}
+
+.infra-flow-grid { display: flex; flex-direction: column; }
+.infra-flow-stack { width: 100%; }
+.infra-flow-single { width: 100%; }
+.infra-flow-core { width: 118px; height: 118px; }
+.infra-flow-step-1 { min-height: 210px; }
+.infra-flow-step-3 { min-height: 210px; }
+.infra-flow-step-4 { min-height: 210px; }
+.infra-flow-step-2::after {
+  position: absolute;
+  inset: -8px;
+  border: 1px dashed rgba(205, 153, 93, .62);
+  border-radius: 9999px;
+  content: "";
+  pointer-events: none;
+}
+.infra-flow-step {
+  animation: infraStageEnter .58s cubic-bezier(.2,.7,.2,1) backwards;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, filter .25s ease;
+  will-change: transform;
+}
+.infra-flow-step::before {
+  position: absolute;
+  z-index: 2;
+  inset: -5px;
+  border: 2px solid rgba(37, 99, 235, .55);
+  border-radius: inherit;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  animation: infraStageSpotlight 6s ease-in-out infinite;
+}
+.infra-flow-step-0::before { animation-delay: 0s; }
+.infra-flow-step-1::before { animation-delay: 1s; }
+.infra-flow-step-2::before { animation-delay: 2s; }
+.infra-flow-step-3::before { animation-delay: 3s; }
+.infra-flow-step-4::before { animation-delay: 4s; }
+.infra-flow-step-5::before { animation-delay: 5s; }
+.infra-flow-step:hover {
+  z-index: 4;
+  transform: translateY(-5px);
+  filter: saturate(1.08);
+  box-shadow: 0 12px 26px rgba(34, 78, 150, .24);
+}
+.infra-flow-stack:hover {
+  border-color: rgba(37, 99, 235, .38);
+  box-shadow: 0 12px 24px rgba(34, 78, 150, .2);
+}
+.infra-flow-single:hover {
+  box-shadow: 0 10px 22px rgba(40, 101, 232, .38);
+}
+.infra-flow-core:hover {
+  transform: translateY(-4px) scale(1.045);
+  box-shadow: 0 0 0 3px #a8c8ff, 0 14px 26px rgba(25, 77, 180, .38);
+}
+@keyframes infraStageEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes infraStageSpotlight {
+  0%, 100% { opacity: 0; transform: scale(.99); }
+  5%, 13% { opacity: .9; transform: scale(1.015); }
+  18% { opacity: 0; transform: scale(1.025); }
+}
+@media (min-width: 1200px) {
+  .infra-flow-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 14fr) minmax(0, 22fr) minmax(0, 10fr) minmax(0, 15fr) minmax(0, 17fr) minmax(0, 14fr);
+    align-items: center;
+    column-gap: clamp(16px, 1.4vw, 22px);
+    row-gap: clamp(16px, 1.4vw, 22px);
+  }
+  .infra-flow-single { min-height: 58px; }
+  .infra-flow-core { width: 100%; max-width: 122px; height: auto; aspect-ratio: 1; }
+  .infra-flow-step-1 { min-height: clamp(230px, 18vw, 326px); }
+  .infra-flow-step-3 { min-height: clamp(175px, 11vw, 198px); }
+  .infra-flow-step-4 { min-height: clamp(200px, 14.2vw, 255px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .infra-flow-step, .infra-flow-step::before { animation: none; transition: none; }
+}
 
 .cta-card { transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease; }
 .cta-card:hover { transform: translateY(-4px); box-shadow: 0 34px 70px -34px rgba(37, 99, 235, .55); }
@@ -225,3 +357,130 @@
 .telth-loader__logo { position: relative; width: 58px; height: 58px; object-fit: contain; animation: loaderBeat 1.8s ease-in-out infinite; }
 .telth-loader__bar { position: relative; width: 132px; height: 3px; overflow: hidden; border-radius: 3px; background: rgba(109, 40, 217, .14); }
 .telth-loader__bar::after { content: ""; position: absolute; inset: 0; width: 40%; border-radius: 3px; background: linear-gradient(90deg, #6d28d9, #2563eb); animation: loaderBar 1.2s ease-in-out infinite; }
+
+@keyframes aboutOrbitDrift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.about-cta-orbit { animation: aboutOrbitDrift 4.2s ease-in-out infinite; }
+.about-cta-orbit-delay { animation-delay: -2.1s; }
+
+/* Telth Ecosystem page artwork and motion. Keep these as named CSS rules so
+   the Figma gradients and floating previews are not dependent on utility scans. */
+@keyframes ecosystemNodeFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+@keyframes ecosystemGlowPulse {
+  0%, 100% { opacity: .72; scale: .96; }
+  50% { opacity: 1; scale: 1.04; }
+}
+@keyframes ecosystemPreviewFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+@keyframes ecosystemOrbFloat {
+  0%, 100% { translate: 0 0; opacity: .72; }
+  50% { translate: 0 -7px; opacity: 1; }
+}
+.ecosystem-orbit-glow {
+  background: radial-gradient(ellipse, rgba(191, 139, 255, .76) 0%, rgba(211, 179, 255, .46) 38%, rgba(232, 219, 255, .14) 66%, transparent 78%);
+  filter: blur(22px);
+  animation: ecosystemGlowPulse 4s ease-in-out infinite;
+}
+.ecosystem-orbit-node { animation: ecosystemNodeFloat 4.2s ease-in-out infinite; }
+.ecosystem-logo-pulse img { filter: brightness(0) invert(1) drop-shadow(0 0 12px rgba(255,255,255,.72)); animation: ecosystemGlowPulse 3.2s ease-in-out infinite; }
+.ecosystem-solutions-panel {
+  background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.45), transparent 54%), linear-gradient(115deg, #abc9f8 0%, #7eaaea 52%, #5278bf 100%);
+}
+.ecosystem-product-preview { animation: ecosystemPreviewFloat 4.8s ease-in-out infinite; }
+.ecosystem-card-orb { animation: ecosystemOrbFloat 3.8s ease-in-out infinite; }
+.ecosystem-card-orb-delay { animation-delay: -1.9s; }
+.ecosystem-cta { background: linear-gradient(135deg, #91b9f4 0%, #77a5e9 54%, #395f9d 100%); }
+
+/* Care Manager Figma page surfaces. */
+.cmccm-panel {
+  border: 1px solid #e7e7e7;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 1px 14px rgba(0, 0, 0, .14);
+}
+.cmccm-tools {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(128deg, #4e70b3 0%, #8ab6f3 48%, #4567a9 100%);
+}
+.cmccm-tools::before,
+.cmccm-tools::after {
+  position: absolute;
+  z-index: -1;
+  width: 96px;
+  height: 96px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 9999px;
+  content: "";
+  pointer-events: none;
+}
+.cmccm-tools::before { top: -48px; left: -48px; }
+.cmccm-tools::after { right: -48px; bottom: -48px; }
+.cmccm-global-banner {
+  background:
+    radial-gradient(ellipse at 52% 135%, transparent 43%, rgba(111, 171, 255, .9) 44%, rgba(49, 105, 190, .45) 45%, transparent 49%),
+    radial-gradient(1px 1px at 8% 28%, rgba(255,255,255,.9) 0 1px, transparent 1.5px),
+    radial-gradient(1px 1px at 19% 73%, rgba(255,218,159,.9) 0 1px, transparent 1.5px),
+    radial-gradient(1px 1px at 31% 42%, rgba(255,255,255,.8) 0 1px, transparent 1.5px),
+    radial-gradient(1px 1px at 47% 23%, rgba(255,255,255,.75) 0 1px, transparent 1.5px),
+    radial-gradient(1px 1px at 62% 67%, rgba(255,206,132,.8) 0 1px, transparent 1.5px),
+    radial-gradient(1px 1px at 76% 35%, rgba(255,255,255,.85) 0 1px, transparent 1.5px),
+    radial-gradient(1px 1px at 90% 72%, rgba(255,218,159,.75) 0 1px, transparent 1.5px),
+    linear-gradient(180deg, #06142b 0%, #0a1b35 58%, #132b50 100%);
+  background-size: auto, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, auto;
+}
+.cmccm-app-section {
+  isolation: isolate;
+}
+.cmccm-app-section::before {
+  position: absolute;
+  z-index: 0;
+  top: 28%;
+  left: -24%;
+  width: 148%;
+  height: 250px;
+  border: 72px solid rgba(208, 222, 255, .82);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  transform: rotate(8deg);
+}
+.cmccm-app-section > .relative {
+  z-index: 1;
+}
+.cmccm-earnings-card {
+  background:
+    radial-gradient(ellipse at 50% 76%, rgba(20, 77, 185, .98) 0%, rgba(5, 38, 103, .96) 33%, transparent 62%),
+    linear-gradient(180deg, #050505 0%, #02040a 55%, #8b898f 100%);
+}
+
+/* R&D page cards follow the black-to-blue gradient treatment in the design. */
+.rd-theme-card {
+  background:
+    radial-gradient(ellipse at 54% 78%, rgba(17, 77, 193, .98) 0%, rgba(8, 43, 111, .94) 34%, transparent 61%),
+    linear-gradient(180deg, #050505 0%, #02040a 52%, #89878c 100%);
+  box-shadow: 0 8px 18px rgba(10, 22, 50, .1);
+}
+.rd-theme-card:hover {
+  box-shadow: 0 14px 28px rgba(10, 46, 122, .22);
+}
+.rd-collaboration-cta {
+  background: radial-gradient(ellipse at 50% 16%, #a9ceff 0%, #81aceb 53%, #456cae 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-cta-orbit { animation: none; }
+  .ecosystem-orbit-glow,
+  .ecosystem-orbit-node,
+  .ecosystem-logo-pulse img,
+  .ecosystem-product-preview,
+  .ecosystem-card-orb { animation: none; }
+}

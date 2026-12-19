@@ -5,7 +5,6 @@ import HomePage from "./pages/HomePage";
 import AboutUsPage from "./pages/AboutUsPage";
 import TelthEcosystem from "./pages/TelthEcosystem";
 import TechnologyScreen from "./pages/TechnologyScreen";
-import TechnologyDevicesLandingPage from "./pages/TechnologyDevicesLandingPage";
 import TechnologyDevicesExplorePage from "./pages/TechnologyDevicesExplorePage";
 import HealthConnect360Page from "./pages/HealthConnect360Page";
 import Careers from "./pages/Careers";
@@ -37,7 +36,7 @@ export default function App() {
           <Route path={R.about} element={<AboutUsPage />} />
           <Route path={R.ecosystem} element={<TelthEcosystem />} />
           <Route path={R.technology} element={<TechnologyScreen />} />
-          <Route path={R.technologyDevices} element={<TechnologyDevicesLandingPage />} />
+          <Route path={R.technologyDevices} element={<TechnologyDevicesExplorePage />} />
           <Route path={R.technologyDevicesExplore} element={<TechnologyDevicesExplorePage />} />
           <Route path={R.healthConnect} element={<HealthConnect360Page />} />
           <Route path={R.careers} element={<Careers />} />

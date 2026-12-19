@@ -1,9 +1,6 @@
 import {
   Activity,
-  ArrowRight,
   Building2,
-  ChartColumnIncreasing,
-  Check,
   Cloud,
   Cpu,
   Database,
@@ -12,54 +9,127 @@ import {
   Heart,
   HeartPulse,
   Home as HomeIcon,
-  IdCard,
   Layers3,
   Lock,
   Network,
   Stethoscope,
+  Sparkles,
   Users,
-  UsersRound,
   UserRound,
   Workflow,
   Zap,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { Btn, Container, Reveal, TextLink } from "../components/ui";
+import { useEffect, useState } from "react";
+import { Btn, Container, Reveal } from "../components/ui";
 import { ROUTES } from "../lib/links";
-import heroArtwork from "../assets/home-hero-frame299.jpg";
-import getStartedArtwork from "../assets/homegetstartedimg.webp";
-import careJourneyAnimation from "../assets/undefined - Imgur.gif";
-import connectedCareArtwork from "../assets/homecareplanimg.webp";
 import thosArtwork from "../assets/homethossectionimg.webp";
-import partnersArtwork from "../assets/homepartnersimg.webp";
 import appPatientArtwork from "../assets/homeapp1img.png";
 import appDoctorArtwork from "../assets/homeapp2img.webp";
 import appCareArtwork from "../assets/homeapp3img.png";
-import integratedResponseArtwork from "../assets/Group 604.png";
 import partnerHealthcareImage from "../assets/image 43.png";
 import partnerTechnologyImage from "../assets/image 44.png";
 import partnerHospitalImage from "../assets/image 45.png";
 import partnerResearchImage from "../assets/image 46.png";
 import partnerInvestorImage from "../assets/image 47.png";
 import partnerGovernmentImage from "../assets/image 48.png";
+import telemedicineCallArtwork from "../assets/Telemedicine Call in a Cozy Living Room 1.png";
+import communityFamilyArtwork from "../assets/Rectangle 376.png";
+import personalMonitoringArtwork from "../assets/Rectangle 375.png";
+import connectedWearableArtwork from "../assets/Rectangle 374.png";
+import modernHomecareArtwork from "../assets/Modern Homecare Consultation with Smart Medical Kit 1.png";
+import carePlanArtwork from "../assets/care plan.png";
+import journeyAnimation from "../assets/undefined - Imgur.gif";
+import integratedResponseArtwork from "../assets/Group 732.png";
+import fourPillarsBackground from "../assets/Component 92.png";
+import personalCarePillarArtwork from "../assets/Group 728.png";
+import communityPillarArtwork from "../assets/Group 729.png";
+import homeCarePillarArtwork from "../assets/Group 730.png";
+import careEconomyPillarArtwork from "../assets/Group 731.png";
 
 const pillars = [
-  { icon: Globe2, title: "Care @ Community", text: "Bringing healthcare closer to where people live through connected community healthcare services.", points: ["Book appointments instantly", "Video consultations", "Health records & prescriptions"], to: ROUTES.careCommunity },
-  { icon: HomeIcon, title: "Care @ Home", text: "Continuous care, recovery support and remote monitoring delivered at home.", points: ["Remote patient monitoring", "Home visit coordination", "IoT device integration"], to: ROUTES.careHome },
-  { icon: UserRound, title: "Personal Care", text: "Personalized prevention, wellness and long-term health programs for every individual.", points: ["Personalized health plans", "Preventive care programs", "Wellness tracking"], to: ROUTES.personalCare },
-  { icon: Zap, title: "Intelligent Care Economy", text: "Connecting all healthcare services into one ecosystem.", points: ["Digital marketplace", "Pharmacy integration", "Lab & diagnostics network"], to: ROUTES.intelligentCareEconomy },
+  { icon: Globe2, title: "Care @ Community", text: "Bringing healthcare closer to where people live through connected community healthcare services.", points: ["Book appointments instantly", "Video consultations", "Health records & prescriptions"], to: ROUTES.careCommunity, image: communityPillarArtwork, action: "Explore Care@Community" },
+  { icon: HomeIcon, title: "Care @ Home", text: "Continuous care, recovery support and remote monitoring delivered at home.", points: ["Remote patient monitoring", "Home visit coordination", "Home visit coordination"], to: ROUTES.careHome, image: homeCarePillarArtwork, action: "Explore Care@Home" },
+  { icon: UserRound, title: "Personal Care", text: "Continuous care, recovery support and remote monitoring delivered at home.", points: ["Remote patient monitoring", "Home visit coordination", "Home visit coordination"], to: ROUTES.personalCare, image: personalCarePillarArtwork, action: "Explore Care@Community" },
+  { icon: Zap, title: "Intelligent Care Economy", text: "Connecting all healthcare services into one ecosystem.", points: ["Digital marketplace", "Pharmacy integration", "Lab & diagnostics network"], to: ROUTES.intelligentCareEconomy, image: careEconomyPillarArtwork, action: "Explore Intelligent Care Economy" },
 ];
 
+const homeHeroSlides = [
+  { src: telemedicineCallArtwork, alt: "Member speaking with a doctor by video from home" },
+  { src: modernHomecareArtwork, alt: "Homecare clinician consulting with a member" },
+  { src: connectedWearableArtwork, alt: "Connected health wearable monitoring a patient's vital signs" },
+  { src: personalMonitoringArtwork, alt: "Member checking a health reading on a monitoring device" },
+  { src: communityFamilyArtwork, alt: "Family receiving connected care at home" },
+];
+
+function HomeHeroCarousel() {
+  return (
+    <div className="relative">
+      <svg aria-hidden="true" className="absolute h-0 w-0">
+        <defs>
+          <clipPath id="home-hero-wave-cut" clipPathUnits="objectBoundingBox">
+            <path d="M 0 0 Q .5 .1 1 0 L 1 1 Q .5 .9 0 1 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+      <div
+        role="region"
+        aria-label="Connected care in action"
+        aria-roledescription="carousel"
+        className="hero-marquee-window overflow-hidden"
+        style={{ clipPath: "url(#home-hero-wave-cut)" }}
+      >
+        <div className="hero-marquee-track">
+          {[0, 1].map((copy) => (
+            <div key={copy} aria-hidden={copy === 1} className="hero-marquee-group">
+              {homeHeroSlides.map(({ src, alt }, index) => (
+                <div key={`${copy}-${alt}`} className="hero-marquee-slide aspect-[1.45/1] w-[82%] shrink-0 overflow-hidden rounded-[20px] sm:w-[62%] lg:w-[min(44vw,780px)]">
+                  <img src={src} alt={copy === 0 ? alt : ""} loading={copy === 0 && index < 3 ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover object-center" />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ConnectedCareModels() {
+  return (
+    <div className="relative mx-auto mt-14 max-w-[1488px] lg:translate-x-[15px]">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-[134px] h-[234px] w-[234px] rounded-full bg-gradient-to-b from-[#9ebdff]/80 to-[#cbd8ff]/30 blur-[1px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-8 -left-12 h-36 w-36 rounded-full bg-gradient-to-b from-[#9ebdff]/70 to-[#d8e2ff]/20 blur-[1px]" />
+      <div className="relative mx-auto grid max-w-[1132px] gap-6 sm:grid-cols-2 sm:gap-7 lg:gap-x-[36px] lg:gap-y-[26px]">
+        {pillars.map(({ title, text, points, to, image, action }, index) => (
+          <Reveal key={title} delay={index * 50} className="h-full">
+            <article className="pillar-card relative isolate grid min-h-[330px] h-full grid-cols-[minmax(0,1fr)_38%] gap-3 overflow-hidden rounded-[16px] bg-[#5e8fe0] bg-cover bg-center p-5 text-white shadow-[0_18px_40px_-26px_rgba(28,77,161,.58)] sm:min-h-[430px] sm:gap-4 sm:p-8 lg:min-h-[344px] lg:grid-cols-[minmax(0,1fr)_39%] lg:gap-4 lg:rounded-[20px] lg:pb-[22px] lg:pl-[27px] lg:pr-0 lg:pt-[22px]" style={{ backgroundImage: `url(${fourPillarsBackground})` }}>
+              <div className="relative z-10 flex min-w-0 flex-col">
+                <span className="relative -ml-5 inline-flex min-h-10 max-w-max items-center rounded-l-none rounded-r-full border border-white/35 bg-[#6d96dc]/90 px-5 py-1 font-open text-[15px] font-medium text-white sm:text-[18px] lg:-ml-[27px] lg:min-h-10 lg:px-[27px] lg:text-[17px]">{title}</span>
+                <p className="mt-5 text-[14px] leading-[1.5] text-white sm:text-[17px] lg:mt-[14px] lg:text-[16px]">{text}</p>
+                <ul className="mt-4 space-y-2 lg:mt-3 lg:space-y-2">
+                  {points.map((point, pointIndex) => <li key={`${point}-${pointIndex}`} className="flex items-center gap-2.5 text-[13px] leading-6 text-white sm:text-[16px] lg:gap-[14px] lg:text-[15px] lg:leading-[28px]"><Sparkles className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />{point}</li>)}
+                </ul>
+                <Btn to={to} variant="white" className="mt-auto min-h-[48px] self-start !rounded-[11px] !px-5 !py-2 !text-[14px] !font-semibold !text-[#2860cf] sm:!min-h-[54px] sm:!px-6 sm:!text-[16px] lg:!min-h-[42px] lg:!px-5 lg:!text-[15px]">{action}</Btn>
+              </div>
+              <img src={image} alt={`${title} care in action`} loading="lazy" decoding="async" className="relative z-10 mt-0.5 aspect-[1.45/1] w-full rounded-[12px] border border-white/60 object-cover object-center" />
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const applications = [
-  { label: "T-CARE APP", title: "T-CARE APP", icon: Users, image: appPatientArtwork, tone: "blue", to: ROUTES.carePlan, text: "A consumer-grade mobile experience that puts patients in control of their entire healthcare journey.", features: ["Appointment Booking", "Health Records", "Teleconsultation", "Medication Reminders"] },
-  { label: "T-DOC APP", title: "T-DOC APP", icon: Stethoscope, image: appDoctorArtwork, tone: "emerald", to: ROUTES.tdoc, text: "A connected workspace for physicians to manage appointments, availability, patient context and follow-up.", features: ["Practice modes", "Patient context", "Consultations", "Care-team coordination"] },
-  { label: "CM/CCM APP", title: "CM/CCM APP", icon: HeartPulse, image: appCareArtwork, tone: "violet", to: ROUTES.cmccm, text: "Purpose-built tools that help Care Managers and Clinical Care Managers coordinate permitted care workflows.", features: ["Care plans", "Patient follow-up", "Assessment workflows", "Team coordination"] },
+  { label: "T-Care App", title: "T-Care App", icon: Users, image: appPatientArtwork, tone: "blue", to: ROUTES.carePlan, text: "A consumer-grade mobile experience that puts patients in control of their entire healthcare journey.", features: ["Appointment Booking", "Health Records", "Teleconsultation", "Medication Reminders"] },
+  { label: "T-DOC App", title: "T-DOC App", icon: Stethoscope, image: appCareArtwork, tone: "emerald", to: ROUTES.tdoc, text: "Streamlined clinical workflows that give physicians more time for patients and less time on paperwork.", features: ["AI-Assisted Diagnosis", "Patient History", "e-Prescriptions", "Video Consultation"] },
+  { label: "CM/CCM App", title: "CM/CCM App", icon: HeartPulse, image: appDoctorArtwork, tone: "violet", to: ROUTES.cmccm, text: "Purpose-built tools that help Care Managers and Clinical Care Managers coordinate permitted care workflows.", features: ["Care plans", "Patient follow-up", "Assessment workflows", "Team coordination"] },
 ];
 
 const applicationThemes = {
-  blue: { selectedTab: "bg-[#2860e9] text-white", badge: "bg-blue-500/20 text-blue-300", chip: "border-blue-300/20 bg-blue-400/[0.08] text-blue-200", button: "!bg-[#2860e9] hover:!bg-blue-700", imageHalo: "bg-blue-400/15" },
-  emerald: { selectedTab: "bg-emerald-500 text-white", badge: "bg-emerald-500/20 text-emerald-300", chip: "border-emerald-300/20 bg-emerald-400/[0.08] text-emerald-200", button: "!bg-emerald-600 hover:!bg-emerald-700", imageHalo: "bg-emerald-400/15" },
-  violet: { selectedTab: "bg-violet-500 text-white", badge: "bg-violet-500/20 text-violet-300", chip: "border-violet-300/20 bg-violet-400/[0.08] text-violet-200", button: "!bg-violet-600 hover:!bg-violet-700", imageHalo: "bg-violet-400/15" },
+  blue: { selectedTab: "border border-white/90 bg-white/45 text-[#07564d]", badge: "bg-white/15 text-white", chip: "border-white/25 bg-white/10 text-white", button: "!bg-white !text-[#07564d] hover:!bg-blue-50", imageHalo: "bg-blue-100/20" },
+  emerald: { selectedTab: "border border-white/80 bg-white/35 text-[#0d7651]", badge: "bg-white/15 text-white", chip: "border-white/25 bg-white/10 text-white", button: "!bg-white !text-[#2860cf] hover:!bg-blue-50", imageHalo: "bg-blue-100/20" },
+  violet: { selectedTab: "border border-white/80 bg-white/35 text-[#6541a5]", badge: "bg-white/15 text-white", chip: "border-white/25 bg-white/10 text-white", button: "!bg-white !text-[#2860cf] hover:!bg-blue-50", imageHalo: "bg-blue-100/20" },
 };
 
 const thosFeatures = [
@@ -81,13 +151,41 @@ const partnerImages = [
 ];
 
 const organizationReasons = [
-  { icon: Network, title: "Connected Healthcare", text: "Every stakeholder in your care network works from a connected source of truth, helping reduce silos and miscommunication." },
-  { icon: HeartPulse, title: "Continuous Patient Care", text: "From appointment to recovery, monitoring continues. Proactive alerts can help care teams respond earlier." },
-  { icon: Layers3, title: "Digital Operations", text: "Replace manual, paper-based processes with coordinated digital workflows that can scale across your organization." },
-  { icon: Workflow, title: "Smarter Coordination", text: "Intelligent workflows help route tasks to the right care team member and support consistent follow-up." },
-  { icon: Heart, title: "Better Patient Experience", text: "Accessible digital services help patients stay engaged and understand the next step in their care journey." },
-  { icon: Building2, title: "Scalable Enterprise Platform", text: "A platform designed to support multiple facilities with consistent governance, visibility and security." },
+  { icon: Network, title: "Connected Healthcare", text: "Every stakeholder in your care network works from a single source of truth, eliminating silos and miscommunication." },
+  { icon: HeartPulse, title: "Continuous Patient Care", text: "From appointment to recovery, monitoring never stops. Proactive alerts prevent complications before they escalate." },
+  { icon: Layers3, title: "Digital Operations", text: "Replace manual, paper-based processes with automated digital workflows that scale with your organization." },
+  { icon: Workflow, title: "Smarter Coordination", text: "AI-powered care coordination automatically assigns tasks to the CM/CCM member at the right time. It also helps structure your care plan efficiently." },
+  { icon: Heart, title: "Better Patient Experience", text: "Consumer-grade digital experiences that patients love lead to higher engagement and better health outcomes." },
+  { icon: Building2, title: "Scalable Enterprise Platform", text: "Built for enterprise from day one. Deploy across hundreds of facilities with consistent governance and security." },
 ];
+
+const infrastructureStages = [
+  { eyebrow: "Intake", title: "Clinical Data Collection", kind: "single" },
+  { title: "Personal Gadget Data", title2: "Care @ Home HES", title3: "Telth AI Medical Centers", title4: "Telth Powered Hospitals & Clinics", kind: "stack" },
+  { title: "G-Med ID", title2: "P³DSC", kind: "core" },
+  { eyebrow: "Care Team", title: "Physician", title2: "CM/CCM", kind: "stack" },
+  { title: "Perception", title2: "Advance Labs", title3: "Telth Hospital", kind: "stack" },
+  { eyebrow: "Follow-up Care", title: "Medicine’s Delivery", kind: "single" },
+];
+
+function CareInfrastructureFlow() {
+  return (
+    <section className="bg-white py-14 sm:py-16 lg:py-20" aria-labelledby="care-infrastructure-title">
+      <div className="mx-auto w-full max-w-[1800px] px-5 sm:px-8 lg:px-[70px]">
+        <Reveal className="text-center">
+          <h2 id="care-infrastructure-title" className="font-serif text-[30px] font-medium text-black sm:text-[38px] lg:text-[30px]">Telth care <span className="text-[#0b5fff]">Infrastructure</span></h2>
+        </Reveal>
+        <div className="infra-flow-grid mx-auto mt-12 w-full max-w-[1325px] gap-4 lg:mt-[70px] lg:gap-8">
+          {infrastructureStages.map((stage, index) => (
+            <div key={`${stage.title}-${index}`} style={{ animationDelay: `${index * 110}ms` }} className={`infra-flow-step infra-flow-step-${index} relative flex min-w-0 items-center justify-center text-center ${stage.kind === "stack" ? "infra-flow-stack min-h-[210px] flex-col gap-2.5 rounded-[12px] border border-[#dbe5f4] bg-[#e6eef9] p-4 shadow-[0_4px_14px_rgba(34,54,84,.14)] sm:p-5" : stage.kind === "core" ? "infra-flow-core h-[118px] w-[118px] rounded-full border-[7px] border-[#dce9ff] bg-[#2865e8] px-2 text-white shadow-[0_0_0_2px_#a8c8ff,0_8px_18px_rgba(25,77,180,.32)] sm:h-[150px] sm:w-[150px]" : "infra-flow-single min-h-[72px] rounded-[11px] bg-[#2865e8] px-3 text-white shadow-[0_4px_12px_rgba(40,101,232,.35)]"}`}>
+              {stage.kind === "stack" ? <>{stage.eyebrow && <span className="mb-1 text-[14px] text-[#72809c] lg:text-[12px]">{stage.eyebrow}</span>}{[stage.title, stage.title2, stage.title3, stage.title4].filter(Boolean).map((label) => <span key={label} className="flex min-h-[52px] w-full items-center justify-center rounded-[9px] bg-white px-2 text-[13px] font-medium text-[#172033] sm:text-[15px] lg:text-[13px]">{label}</span>)}</> : <span className="relative z-10 text-[13px] leading-[1.35] sm:text-[15px] lg:text-[13px]"><span className={`block ${stage.kind === "single" ? "text-[#ffc15c]" : "text-white/75"}`}>{stage.eyebrow}</span><span className="font-medium">{stage.title}{stage.title2 && <><br />{stage.title2}</>}</span></span>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 const stakeholders = [
   { icon: Building2, title: "Hospitals" }, { icon: HomeIcon, title: "Clinics" },
@@ -96,283 +194,87 @@ const stakeholders = [
   { icon: Activity, title: "Healthcare Startups" }, { icon: HomeIcon, title: "Home Healthcare" },
 ];
 
-const careJourney = [
-  { icon: HomeIcon, title: "Home", text: <>Family, Elderly,<br />Chronic Care</> },
-  { icon: IdCard, title: "Care Manager + HES", text: <>Health Assessment<br />at Home</> },
-  { icon: Cloud, title: "Connected Measurements", text: <>Securely<br />Transmitted</> },
-  { icon: Stethoscope, title: "Physician / Specialist", text: <>Teleconsultation &amp;<br />Review</> },
-  { icon: FileText, title: "Personalized care plan", text: <>Treatment and<br />Guidance</> },
-  { icon: ChartColumnIncreasing, title: "Follow-up and Remote monitoring", text: <>Ongoing Support</> },
-  { icon: UsersRound, title: "Care Community", text: <>Healthier Families<br />Stronger Communities</> },
-];
-
-const DATA_ITEMS = [
-  "Personal Gadget Data",
-  "Care @ Home HES",
-  "Telth AI Medical Centers",
-  "Telth Powered Hospitals & Clinics",
-];
-const TEAM_ITEMS = ["Physician", "CM/CCM"];
-const NETWORK_ITEMS = ["Perception", "Advance Labs", "Telth Hospital"];
-
-// blocks in auto-play order
-const I_INTAKE = 0;
-const I_DATA = 1;
-const I_CIRCLE = 2;
-const I_TEAM = 3;
-const I_NET = 4;
-const I_FOLLOW = 5;
-const TOTAL = 6;
-
-const STEP_MS = 1100; // how long each block stays "hovered" before the next one
-
-function InfrastructureFlow() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-  const [step, setStep] = useState(-1);
-
-  // run only while visible
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
-      threshold: 0.25,
-    });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  // endless loop: block 0 → 1 → … → 5 → 0 …
-  useEffect(() => {
-    if (!inView) {
-      setStep(-1);
-      return;
-    }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let i = 0;
-    setStep(0);
-    const id = setInterval(() => {
-      i = (i + 1) % TOTAL;
-      setStep(i);
-    }, STEP_MS);
-    return () => clearInterval(id);
-  }, [inView]);
-
-  const on = (i: number) => (step === i ? "true" : "false");
-
+function IntegratedResponseDiagram() {
   return (
-    <div
-      ref={ref}
-      className="tf relative mx-auto w-full max-w-[1240px] px-2"
-    >
-      <style>{`
-        .tf-item{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,background-color .45s ease,border-color .45s ease}
-        .tf-item[data-on="true"]{transform:translateY(-6px)}
-
-        /* pills */
-        .tf-pill{box-shadow:0 8px 20px -8px rgba(37,99,235,.55)}
-        .tf-pill[data-on="true"]{background-color:#1d4ed8;
-          box-shadow:0 0 0 4px rgba(37,99,235,.18),0 0 28px rgba(37,99,235,.6)}
-
-        /* boxes */
-        .tf-box{box-shadow:0 10px 28px -14px rgba(15,23,42,.28)}
-        .tf-box[data-on="true"]{border-color:rgba(37,99,235,.4);background-color:#DCE6FA;
-          box-shadow:0 0 0 1px rgba(37,99,235,.3),0 22px 48px -14px rgba(37,99,235,.5)}
-
-        /* circle */
-        .tf-core{transition:box-shadow .45s ease}
-        .tf-circle[data-on="true"]{transform:translateY(-4px) scale(1.04)}
-        .tf-circle[data-on="true"] .tf-core{box-shadow:0 0 0 8px rgba(37,99,235,.2),0 0 40px rgba(37,99,235,.7)}
-        .tf-circle[data-on="true"] .tf-halo{animation:tf-pulse 1.1s ease-out infinite}
-        .tf-ring{animation:tf-spin 24s linear infinite}
-
-        @keyframes tf-pulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
-        @keyframes tf-spin{to{transform:rotate(360deg)}}
-
-        @media (prefers-reduced-motion:reduce){
-          .tf-item,.tf-core{transition:none}
-          .tf-item[data-on="true"]{transform:none}
-          .tf-ring,.tf-halo{animation:none!important}
-        }
-      `}</style>
-
-      <div className="flex flex-col items-center gap-6 lg:flex-row lg:justify-between lg:gap-4">
-        {/* ---------- 1. Intake pill ---------- */}
-        <Pill on={on(I_INTAKE)} kicker="Intake" label="Clinical Data Collection" />
-
-        {/* ---------- 2. Data box ---------- */}
-        <Box
-          on={on(I_DATA)}
-          items={DATA_ITEMS}
-          className="w-full max-w-[290px] lg:w-[270px]"
-          padded
-        />
-
-        {/* ---------- 3. G-Med ID circle ---------- */}
-        <div
-          data-on={on(I_CIRCLE)}
-          className="tf-item tf-circle relative flex h-[132px] w-[132px] flex-none cursor-default items-center justify-center"
-        >
-          <span className="tf-ring absolute inset-0 rounded-full border border-dashed border-blue-400/70" />
-          <span className="tf-halo pointer-events-none absolute inset-2 rounded-full bg-blue-400/40 opacity-0" />
-          <span className="absolute inset-[7px] rounded-full bg-blue-100/80" />
-          <div className="tf-core relative flex h-[108px] w-[108px] flex-col items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-700 text-center text-white shadow-[0_0_0_5px_rgba(147,197,253,.55)]">
-            <span className="font-franklin text-[15px] font-bold leading-tight">G-Med ID</span>
-            <span className="font-franklin text-[15px] font-bold leading-tight">P³DSC</span>
-          </div>
-        </div>
-
-        {/* ---------- 4. Care Team box ---------- */}
-        <Box
-          on={on(I_TEAM)}
-          title="Care Team"
-          items={TEAM_ITEMS}
-          className="w-full max-w-[220px] lg:w-[185px]"
-          indent
-        />
-
-        {/* ---------- 5. Network box ---------- */}
-        <Box
-          on={on(I_NET)}
-          items={NETWORK_ITEMS}
-          className="w-full max-w-[240px] lg:w-[212px]"
-          padded
-        />
-
-        {/* ---------- 6. Follow-up pill ---------- */}
-        <Pill on={on(I_FOLLOW)} kicker="Follow-up Care" label="Medicine's Delivery" />
-      </div>
+    <div className="relative mx-auto mt-1 w-full max-w-[800px]">
+      <img
+        src={integratedResponseArtwork}
+        alt="Connected care model showing preventive care, organized health information, continuous follow-up, care coordination, connected measurements, clinician-led decisions, and AI-assisted workflows."
+        loading="lazy"
+        decoding="async"
+        className="block h-auto w-full object-contain"
+      />
     </div>
   );
 }
-
-/* ------------------------------------------------------------------ */
-
-function Pill({ on, kicker, label }: { on: string; kicker: string; label: string }) {
-  return (
-    <div
-      data-on={on}
-      className="tf-item tf-pill w-full max-w-[220px] flex-none cursor-default rounded-[12px] bg-blue-600 px-4 py-3 text-left text-white lg:w-[175px]"
-    >
-      <p className="text-[13px] font-medium leading-tight text-blue-100">{kicker}</p>
-      <p className="mt-0.5 text-[13.5px] font-bold leading-tight">{label}</p>
-    </div>
-  );
-}
-
-function Box({
-  on,
-  items,
-  title,
-  className = "",
-  padded,
-  indent,
-}: {
-  on: string;
-  items: string[];
-  title?: string;
-  className?: string;
-  padded?: boolean;
-  indent?: boolean;
-}) {
-  return (
-    <div
-      data-on={on}
-      className={`tf-item tf-box flex-none cursor-default rounded-[14px] border border-white/70 bg-[#E6ECF8] ${padded ? "p-[22px]" : "p-4"
-        } ${className}`}
-    >
-      {title && (
-        <p className="mb-2.5 pl-1 text-[13.5px] font-medium text-slate-600">{title}</p>
-      )}
-      <div className={`flex flex-col gap-3 ${indent ? "pl-2" : ""}`}>
-        {items.map((it) => (
-          <div
-            key={it}
-            className="rounded-[8px] bg-white px-3 py-[11px] text-center text-[13.5px] font-semibold leading-snug text-slate-800 shadow-[0_2px_6px_-2px_rgba(15,23,42,.12)]"
-          >
-            {it}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 
 export default function HomePageRedesign() {
-  const [activeApplication, setActiveApplication] = useState(0);
-  const [thosBlinkStep, setThosBlinkStep] = useState(0);
+  const [activeApplication, setActiveApplication] = useState(1);
+  const [litThosCount, setLitThosCount] = useState(1);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const sequenceTimer = window.setInterval(() => {
+      setLitThosCount((current) => (current >= thosFeatures.length ? 0 : current + 1));
+    }, 1300);
+
+    return () => window.clearInterval(sequenceTimer);
+  }, []);
   const application = applications[activeApplication];
   const ApplicationIcon = application.icon;
   const applicationTheme = applicationThemes[application.tone as keyof typeof applicationThemes];
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const interval = window.setInterval(() => {
-      setThosBlinkStep((step) => (step + 1) % (thosFeatures.length + 1));
-    }, 1000);
-    return () => window.clearInterval(interval);
-  }, []);
-
   return (
     <>
-      <section className="relative isolate -mt-[78px] flex min-h-[805px] overflow-hidden bg-[#edf2ff] pt-[78px] sm:-mt-[82px] sm:min-h-[805px] sm:pt-[82px]">
-        <img
-          src={heroArtwork}
-          alt=""
-          aria-hidden="true"
-          fetchPriority="high"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_center]"
-        />
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-white/25 via-white/5 to-transparent" />
-        <Container className="flex w-full max-w-[1447px] flex-1 flex-col px-5 pb-10 pt-[137px] sm:px-8 sm:pb-12 sm:pt-[137px] lg:px-[76px]">
-          <Reveal>
-            <div className="max-w-[682px]">
-              <h1 className="text-balance font-franklin text-[40px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0f172a] sm:text-[54px] lg:text-[58px] lg:leading-[1.115]">
-                Connected care. Everywhere. Everyone.
-              </h1>
-              <p className="mt-8 max-w-[533px] text-[17px] font-semibold leading-[1.46] text-black sm:text-[20px]">
-                Technology-Enabled - Data-Driven - Clinician-Guided -
-                Community-Connected
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Btn to={ROUTES.ecosystem} className="!rounded-[11px] !bg-[#2457e8] !px-5 !text-[14px] !shadow-none hover:!bg-[#1745cf]">
-                  Explore Our Ecosystem
-                </Btn>
-                <Btn to={ROUTES.technology} className="!rounded-[11px] !bg-[#2457e8] !px-5 !text-[14px] !shadow-none hover:!bg-[#1745cf]">
-                  Discover Our Technologies
-                </Btn>
-                <Btn to={ROUTES.partnership} className="!rounded-[11px] !bg-[#2457e8] !px-5 !text-[14px] !shadow-none hover:!bg-[#1745cf]">
-                  Work With Telth
-                </Btn>
-              </div>
-            </div>
+      <section className="relative overflow-hidden bg-white">
+        <Container className="w-full max-w-[1800px] px-5 pb-0 pt-16 sm:px-8 sm:pt-20 lg:px-[100px] lg:pt-[88px]">
+          <Reveal className="mx-auto max-w-[1000px] text-center">
+            <h1 className="font-serif text-[34px] font-medium leading-[1.24] text-black sm:text-[42px] lg:text-[40px] lg:leading-[1.3]">
+              Connected care Everywhere<br />Everyone
+            </h1>
+            <p className="mt-6 text-[17px] font-medium leading-[1.55] text-black sm:mt-8 sm:text-[21px] lg:mt-7 lg:text-[22px]">
+              Technology Enabled - Data Driven - Clinician Guided - Community Connected
+            </p>
           </Reveal>
 
-          <Reveal delay={120} className="mt-auto pt-12">
-            <div className="mx-auto grid max-w-[1280px] gap-5 rounded-[28px] border border-white/80 bg-white/70 px-6 py-6 shadow-[0_12px_40px_rgba(44,67,122,0.12)] backdrop-blur-xl sm:px-9 sm:py-7 lg:grid-cols-2 lg:gap-0 lg:px-10 lg:py-5">
-              <p className="flex items-center text-center text-[14px] leading-[2] text-[#101522] sm:text-[14.5px] lg:pr-8">
-                TELTH is developing an integrated global healthcare technology and services ecosystem connecting medical innovation, artificial intelligence, connected diagnostics, healthcare professionals, community care, healthcare memberships and responsible commerce.
-              </p>
-              <p className="flex items-center border-white/80 text-center text-[14px] leading-[2] text-[#101522] sm:text-[14.5px] lg:border-l lg:pl-8">
-                Our vision is to move healthcare from reactive, hospital-centric treatment towards to predictive, preventive, precise, personalized and continuous smart care bringing advanced healthcare innovation within reach of more people and communities.
-              </p>
-            </div>
+          <Reveal delay={100} className="mx-auto mt-9 grid max-w-[1560px] gap-6 lg:mt-[52px] lg:grid-cols-2 lg:gap-0">
+            <p className="text-center text-[15px] leading-[1.75] text-[#303030] sm:text-[17px] lg:pr-10 lg:text-left lg:text-[16px] lg:leading-[1.9]">
+              TELTH is an integrated global healthcare technology and services ecosystem connecting medical innovation, artificial intelligence, connected diagnostics, healthcare professionals, community care, healthcare memberships and responsible commerce.
+            </p>
+            <p className="border-[#b9b9b9] text-center text-[15px] leading-[1.75] text-[#303030] sm:text-[17px] lg:border-l lg:pl-10 lg:text-left lg:text-[16px] lg:leading-[1.9]">
+              Our vision is to move healthcare from reactive, hospital-centric treatment towards predictive, preventive, precise, personalized and continuous smart care, bringing advanced healthcare innovation within reach of more people and communities.
+            </p>
           </Reveal>
+
+          <Reveal delay={180} className="mt-8 flex flex-wrap justify-center gap-3 sm:gap-5 lg:mt-8">
+            <Btn to={ROUTES.partnership} className="!min-h-[50px] !rounded-[12px] !bg-[#0b5fff] !px-8 !text-[15px] !shadow-none hover:!bg-[#084ed1] sm:!min-h-[60px] sm:!px-12 sm:!text-[18px] lg:!min-h-[48px] lg:!px-10 lg:!text-[16px]">
+              Work with telth
+            </Btn>
+            <Btn to={ROUTES.technology} className="!min-h-[50px] !rounded-[12px] !bg-[#0b5fff] !px-8 !text-[15px] !shadow-none hover:!bg-[#084ed1] sm:!min-h-[60px] sm:!px-12 sm:!text-[18px] lg:!min-h-[48px] lg:!px-10 lg:!text-[16px]">
+              Discover Our Technologies
+            </Btn>
+          </Reveal>
+
         </Container>
+        <div className="mx-auto mt-7 w-full max-w-[1800px] sm:mt-8 lg:mt-[30px]">
+          <Reveal delay={220}>
+            <HomeHeroCarousel />
+          </Reveal>
+        </div>
       </section>
 
-      <section className="bg-white py-20 sm:py-24 lg:py-28">
-        <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
+      <section className="bg-white pt-20 pb-8 sm:pt-24 sm:pb-10 lg:pt-28 lg:pb-8">
+        <div className="mx-auto w-full max-w-[1660px] px-5 sm:px-8 lg:px-10">
+          <div className="grid items-center gap-10 rounded-[28px] bg-[#e6edf9] px-6 py-8 sm:gap-12 sm:px-10 sm:py-10 lg:grid-cols-[1.25fr_1fr] lg:gap-[40px] lg:px-[52px] lg:py-[44px]">
             <Reveal dir="left">
-              <h2 className="max-w-[660px] font-franklin text-[32px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#111a32] sm:text-[40px] lg:text-[44px]">
+              <h2 className="max-w-[790px] font-serif text-[30px] font-medium leading-[1.16] text-black sm:text-[38px] lg:text-[32px]">
                 Healthcare Has Advanced.
-                <span className="block text-[24px] leading-[1.2] text-[#2b63ee] sm:text-[28px] lg:whitespace-nowrap lg:text-[30px]">
+                <span className="mt-1 block whitespace-nowrap text-[28px] leading-[1.18] text-[#2b63ee] sm:text-[36px] lg:text-[32px]">
                   The Healthcare Journey Is Still Fragmented.
                 </span>
               </h2>
-              <div className="mt-7 max-w-[690px] space-y-6 text-[15px] leading-[2] text-[#71809e] sm:text-[15.5px]">
+              <div className="mt-6 max-w-[810px] space-y-5 text-[16px] leading-[1.8] text-black sm:text-[18px] lg:mt-8 lg:text-[16px] lg:leading-[1.8]">
                 <p>
                   Medical science has transformed diagnosis, treatment and disease management. Imaging, laboratory testing, pharmaceuticals, wearables, artificial intelligence and digital health offer unprecedented possibilities. Yet patients still navigate disconnected hospitals, laboratories, pharmacies, specialists and home-care services. Health records may be scattered, preventive care delayed and chronic conditions insufficiently supported between appointments.
                 </p>
@@ -383,207 +285,126 @@ export default function HomePageRedesign() {
             </Reveal>
 
             <Reveal dir="right" delay={100}>
-              <div className="mx-auto aspect-square w-full max-w-[520px] overflow-hidden rounded-[28px] bg-[#090a12] shadow-[0_24px_60px_rgba(14,22,46,0.16)]">
-                <img
-                  src={careJourneyAnimation}
-                  alt="A holographic visualization of a connected healthcare assessment"
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
+              <div className="mx-auto aspect-square w-full max-w-[520px] overflow-hidden rounded-[30px] bg-[#0b0d13] shadow-[0_24px_60px_rgba(14,22,46,0.16)]">
+                <img src={journeyAnimation} alt="A glowing diagnostic ring representing connected healthcare technology" loading="lazy" decoding="async" className="h-full w-full object-cover object-center" />
               </div>
             </Reveal>
           </div>
-        </Container>
+        </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-20 lg:py-24">
+      <section className="bg-white pt-4 pb-10 sm:pt-5 sm:pb-12 lg:pt-6 lg:pb-14">
         <Container>
           <Reveal className="text-center">
-            <h2 className="font-franklin text-[32px] font-semibold tracking-[-0.025em] text-[#111a32] sm:text-[40px]">
-              Our <span className="text-[#2b63ee]">Integrated Response</span>
+            <h2 className="font-serif text-[26px] font-medium text-black sm:text-[32px] lg:text-[26px]">
+              Our <span className="text-[#0b5fff]">Integrated Response</span>
             </h2>
           </Reveal>
-          <img
-            src={integratedResponseArtwork}
-            alt="Integrated response connecting preventive care, organized health information, continuous follow-up, care coordination, clinician-led decisions, connected measurements, and AI-assisted workflows"
-            className="mx-auto mt-10 block h-auto w-full max-w-[860px]"
-            loading="lazy"
-            decoding="async"
-          />
+          <IntegratedResponseDiagram />
         </Container>
       </section>
 
-      <section className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
-        <div className="pointer-events-none absolute -left-24 top-16 h-72 w-72 rounded-full bg-[#eaf0ff] blur-3xl" />
-        <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
-            <Reveal dir="left">
-              <p className="font-open text-[13px] font-bold uppercase tracking-[0.16em] text-[#2b63ee]">Our solution</p>
-              <h2 className="mt-3 max-w-[620px] font-franklin text-[34px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#111a32] sm:text-[42px]">
-                One Connected<br /><span className="text-[#2b63ee]">Healthcare Ecosystem</span>
-              </h2>
-              <p className="mt-6 max-w-[590px] text-[16px] leading-[1.8] text-[#687794]">
-                Healthcare is more than treatment. It is about people, trust, and feeling supported when it matters most. Telth brings patients, providers, care managers, technology and healthcare services closer together through one intelligent ecosystem, making every step of the care journey simpler, more personal and more connected.
-              </p>
-              <Btn to={ROUTES.ecosystem} arrow className="mt-7 !rounded-[11px] !bg-[#2457e8] !px-6">Explore Ecosystem</Btn>
-            </Reveal>
-            <Reveal dir="right" delay={100}>
-              <div className="group relative mx-auto flex min-h-[500px] w-full max-w-[600px] cursor-pointer items-center justify-center sm:min-h-[560px] lg:min-h-[600px]">
-                <div className="absolute inset-x-[10%] top-[14%] h-[70%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(114,128,255,0.2),rgba(183,222,255,0.08)_48%,transparent_72%)] blur-xl transition duration-500 group-hover:scale-110 group-hover:opacity-90" />
-                <div className="absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#cbd9ff] bg-white/70 shadow-[0_0_60px_rgba(137,124,255,0.17)] sm:h-[280px] sm:w-[280px]" />
-                <div className="absolute left-1/2 top-1/2 z-10 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[26px] bg-white text-[#5a21a6] shadow-[0_12px_40px_rgba(81,49,153,0.2)] sm:h-24 sm:w-24">
-                  <Network className="h-10 w-10 sm:h-12 sm:w-12" strokeWidth={1.8} aria-hidden="true" />
-                </div>
-                <div className="absolute left-[4%] top-[16%] z-20 w-[38%] max-w-[185px] overflow-hidden rounded-[22px] border-[5px] border-[#111827] bg-white shadow-[0_18px_45px_rgba(18,28,60,0.22)] transition duration-500 ease-out group-hover:-translate-x-2 group-hover:translate-y-2 group-hover:-rotate-3 sm:left-[8%] sm:top-[13%]">
-                  <img src={appDoctorArtwork} alt="T-DOC physician application preview" loading="lazy" decoding="async" className="aspect-[0.45] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div className="absolute right-[3%] top-[18%] z-20 w-[38%] max-w-[185px] overflow-hidden rounded-[22px] border-[5px] border-[#111827] bg-white shadow-[0_18px_45px_rgba(18,28,60,0.22)] transition duration-500 ease-out group-hover:translate-x-2 group-hover:translate-y-2 group-hover:rotate-3 sm:right-[8%] sm:top-[15%]">
-                  <img src={appPatientArtwork} alt="Patient application preview" loading="lazy" decoding="async" className="aspect-[0.45] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div className="absolute bottom-[8%] left-1/2 z-30 w-[38%] max-w-[185px] -translate-x-1/2 overflow-hidden rounded-[22px] border-[5px] border-[#111827] bg-white shadow-[0_18px_45px_rgba(18,28,60,0.24)] transition duration-500 ease-out group-hover:-translate-y-3 group-hover:scale-[1.04] sm:bottom-[4%]">
-                  <img src={appCareArtwork} alt="Care team application preview" loading="lazy" decoding="async" className="aspect-[0.45] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <span className="absolute bottom-[3%] left-[3%] h-24 w-24 rounded-full bg-[#c8f5f0]/70 blur-2xl" />
-                <span className="absolute right-[2%] bottom-[8%] h-28 w-28 rounded-full bg-[#d9d0ff]/70 blur-2xl" />
-              </div>
-            </Reveal>
-          </div>
-        </Container>
-      </section>
-
-      <section className="relative overflow-hidden bg-[#f5f8ff] py-20 sm:py-24 lg:py-28">
-        <Container>
-          <Reveal className="text-center">
-            <p className="font-open text-[13px] font-semibold uppercase tracking-[0.16em] text-[#2563eb]">Connected Care Infrastructure</p>
-            <h2 className="mt-3 font-franklin text-[32px] font-semibold leading-[1.15] text-slate-900 sm:text-[40px]">
-              Telth care <span className="text-[#2563eb]">Infrastructure</span>
-            </h2>
-          </Reveal>
-          <div className="mt-14">
-            <InfrastructureFlow />
-          </div>
-        </Container>
-      </section>
-      <section className="relative isolate overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-10 top-10 -z-10 h-56 w-56 rounded-full bg-gradient-to-b from-[#7da7ff]/80 via-[#a9c5ff]/55 to-white/0 sm:right-[6%] sm:h-64 sm:w-64" />
-        <div aria-hidden="true" className="pointer-events-none absolute right-[22%] top-4 -z-10 h-28 w-28 rounded-full bg-gradient-to-b from-[#7da7ff]/75 to-white/0 sm:right-[25%] sm:h-32 sm:w-32" />
-        <div aria-hidden="true" className="pointer-events-none absolute -left-16 bottom-8 -z-10 h-56 w-56 rounded-full bg-gradient-to-b from-[#7da7ff]/75 via-[#a9c5ff]/55 to-white/0 sm:left-[4%] sm:h-64 sm:w-64" />
-        <div aria-hidden="true" className="pointer-events-none absolute left-[13%] bottom-0 -z-10 h-28 w-28 rounded-full bg-gradient-to-b from-[#7da7ff]/65 to-white/0 sm:left-[16%] sm:h-32 sm:w-32" />
-        <Container>
-          <Reveal className="text-center">
-            <p className="font-open text-[13px] font-semibold uppercase tracking-[0.16em] text-[#2563eb]">Core Solutions</p>
-            <h2 className="mt-3 font-franklin text-[32px] font-semibold tracking-[-0.025em] text-[#111a32] sm:text-[40px]"><span className="text-[#2b63ee]">Four Pillars</span> of Connected Care</h2>
-          </Reveal>
-          <div className="relative mx-auto mt-12 grid max-w-[1000px] gap-5 sm:grid-cols-2">
-            {pillars.map(({ icon: Icon, title, text, points, to }, index) => (
-              <Reveal key={title} delay={index * 70} className="relative z-10 h-full">
-                <article className="flex h-full flex-col rounded-[14px] border border-[#e8efff] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(37,99,235,0.08)] sm:p-6">
-                  <div className="flex items-center gap-3"><span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${index === 0 ? "bg-[#eff6ff] text-[#2563eb]" : index === 1 ? "bg-[#ecfdf5] text-[#10b981]" : index === 2 ? "bg-[#faf5ff] text-[#a855f7]" : "bg-[#fffbeb] text-[#f59e0b]"}`}><Icon className="h-[17px] w-[17px]" aria-hidden="true" /></span><h3 className="font-franklin text-[18px] font-bold text-[#111a32]">{title}</h3></div>
-                  <p className="mt-4 text-[14px] leading-6 text-[#687794]">{text}</p>
-                  <ul className="mt-4 space-y-2 text-[13px] text-[#687794]">{points.map((point) => <li key={point} className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-[#14a67a]" aria-hidden="true" />{point}</li>)}</ul>
-                  <div className="mt-auto pt-5">
-                    <TextLink to={to}>Explore</TextLink>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-white py-16 sm:py-20 lg:py-24">
-        <Container>
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <Reveal dir="left">
-              <p className="font-open text-[13px] font-bold uppercase tracking-[0.16em] text-[#2b63ee]">
-                Care plan
-              </p>
-              <h2 className="mt-3 max-w-[570px] font-franklin text-[32px] font-semibold leading-[1.15] text-[#111a32] sm:text-[40px]">
-                Healthcare services.
-                <span className="block text-[#2b63ee]">Connected around our members.</span>
-              </h2>
-              <p className="mt-5 max-w-[560px] text-[16px] leading-[1.8] text-[#687794]">
-                TELTH brings health checks, doctor consultations, care coordination and wellness support together in one connected membership experience.
-              </p>
-              <div className="mt-7">
-                <Btn to={ROUTES.carePlan} arrow className="!rounded-[11px] !bg-[#2457e8] !px-6">
-                  Explore Care Plan
-                </Btn>
+      <section className="bg-white py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-0">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.63fr_1fr] lg:gap-[90px]">
+            <Reveal dir="left" className="h-full">
+              <div className="flex h-full min-h-[390px] flex-col rounded-[26px] border border-[#f0f1f3] bg-white px-7 py-7 shadow-[0_0_18px_rgba(25,32,45,0.22)] sm:px-10 sm:py-10 lg:min-h-[460px] lg:px-[30px] lg:py-[36px]">
+                <p className="font-open text-[13px] font-semibold uppercase tracking-[0.16em] text-[#0b5fff] sm:text-[15px]">Our Solution</p>
+                <h2 className="mt-4 font-serif text-[30px] font-medium leading-[1.18] text-black sm:text-[36px] lg:mt-3 lg:text-[28px]">
+                  One Connected<br /><span className="text-[#0b5fff]">Healthcare Ecosystem</span>
+                </h2>
+                <p className="mt-5 text-[16px] leading-[1.8] text-black sm:text-[18px] lg:mt-4 lg:text-[15px] lg:leading-[1.8]">
+                  Healthcare is more than treatment. It’s about people, trust, and feeling supported when it matters most. Telth brings patients, providers, care managers, technology, and healthcare services closer together through one intelligent ecosystem, making every step of the care journey simpler, more personal, and more connected.
+                </p>
+                <Btn to={ROUTES.ecosystem} className="mt-auto self-start !min-h-[48px] !rounded-[10px] !bg-[#0b5fff] !px-5 !text-[14px] !shadow-none">Explore Ecosystem</Btn>
               </div>
             </Reveal>
             <Reveal dir="right" delay={100}>
-              <div className="mx-auto max-w-[500px] overflow-hidden rounded-[28px]">
-                <img
-                  src={connectedCareArtwork}
-                  alt="A care professional supporting a member at home"
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
+              <div className="relative mx-auto h-[390px] w-full max-w-[550px] sm:h-[460px] lg:h-[460px] lg:max-w-none">
+                <div aria-hidden="true" className="absolute inset-x-[8%] top-[15%] h-[65%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(99,230,238,0.22),rgba(129,164,255,0.17)_48%,transparent_75%)] blur-xl" />
+                <div className="absolute bottom-[3%] left-[1%] z-30 w-[45%] max-w-[195px] overflow-hidden rounded-[18px] border-[4px] border-[#111827] bg-white shadow-[0_12px_28px_rgba(18,28,60,0.2)]">
+                  <img src={appCareArtwork} alt="Care team appointment app screen" loading="lazy" decoding="async" className="aspect-[0.46] w-full object-cover object-top" />
+                </div>
+                <div className="absolute left-[25%] top-[0%] z-20 w-[46%] max-w-[195px] overflow-hidden rounded-[18px] border-[4px] border-[#111827] bg-white shadow-[0_16px_34px_rgba(18,28,60,0.25)]">
+                  <img src={appDoctorArtwork} alt="Care team app screen" loading="lazy" decoding="async" className="aspect-[0.46] w-full object-cover object-top" />
+                </div>
+                <div className="absolute bottom-[3%] right-0 z-10 w-[45%] max-w-[195px] overflow-hidden rounded-[18px] border-[4px] border-[#111827] bg-white shadow-[0_12px_28px_rgba(18,28,60,0.2)]">
+                  <img src={appPatientArtwork} alt="Patient appointment app screen" loading="lazy" decoding="async" className="aspect-[0.46] w-full object-cover object-top" />
+                </div>
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <CareInfrastructureFlow />
+
+      <section className="relative overflow-hidden bg-white py-16 sm:py-20 lg:pb-24 lg:pt-[114px]">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-[#eaf2ff] blur-3xl" />
+        <Container>
+          <Reveal className="text-center">
+            <p className="font-open text-[12px] font-semibold uppercase tracking-[0.16em] text-[#0b5fff]">Core Solutions</p>
+            <h2 className="mt-5 font-serif text-[30px] font-medium leading-[1.15] text-[#111a32] sm:text-[36px] lg:text-[30px]">
+              <span className="text-[#0b5fff]">Four Pillars</span> of Connected Care
+            </h2>
+          </Reveal>
+          <ConnectedCareModels />
         </Container>
       </section>
 
       <section className="bg-white py-16 sm:py-20 lg:py-24">
-        <Container>
-          <Reveal className="text-center">
-            <p className="font-open text-[13px] font-bold uppercase tracking-[0.16em] text-[#2b63ee]">
-              How CM/CCM connected
-            </p>
-            <h2 className="mt-3 font-franklin text-[32px] font-semibold tracking-[-0.025em] text-[#111a32] sm:text-[40px]">
-              All linked in <span className="text-[#2b63ee]">one system</span>
-            </h2>
+        <div className="mx-auto grid w-full max-w-[1190px] items-stretch gap-7 px-5 sm:px-8 lg:grid-cols-[0.83fr_1fr] lg:gap-10 lg:px-0 xl:gap-[56px]">
+          <Reveal dir="left" className="h-full">
+            <div className="relative mx-auto aspect-square w-full max-w-[680px] overflow-hidden rounded-[38px] sm:rounded-[48px]">
+              <img src={carePlanArtwork} alt="Care professional reviewing a care plan with an older member" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+            </div>
           </Reveal>
-
-          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 lg:grid-cols-7 lg:gap-5">
-            {careJourney.map(({ icon: Icon, title, text }, index) => (
-              <Reveal key={title} delay={index * 55} className="h-full">
-                <div className="flex h-full flex-col items-center text-center">
-                  <span className="flex h-[88px] w-[88px] items-center justify-center rounded-full bg-gradient-to-br from-[#e9ffff] to-[#b8fbfb] text-slate-950 shadow-[inset_0_0_0_1px_rgba(45,172,185,0.08)] sm:h-[96px] sm:w-[96px]">
-                    <Icon className="h-9 w-9" strokeWidth={1.7} aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-4 min-h-[42px] text-[14px] font-semibold leading-[1.35] text-[#131a2b] sm:text-[15px]">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-[13px] leading-[1.55] text-[#71809e]">{text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
+          <Reveal dir="right" delay={100} className="h-full">
+            <div className="flex h-full min-h-[540px] flex-col rounded-[34px] border border-[#f1f1f1] bg-white p-7 shadow-[inset_0_0_0_1px_rgba(15,23,42,.04),0_0_14px_rgba(15,23,42,.16)] sm:rounded-[40px] sm:p-9 lg:min-h-0 lg:p-8">
+              <p className="font-open text-[13px] font-semibold uppercase tracking-[0.16em] text-[#2867ff] sm:text-[14px]">Care Plan</p>
+              <h2 className="mt-4 font-serif text-[29px] font-normal leading-[1.18] text-black sm:text-[34px] lg:text-[30px]">
+                Healthcare services.<br /><span className="text-[#2867ff]">Connected</span> around our members.
+              </h2>
+              <p className="mt-8 rounded-[34px] bg-gradient-to-br from-[#f7f8fa] to-[#fbfdff] px-7 py-8 text-[16px] leading-[1.75] text-black sm:px-10 sm:py-10 sm:text-[18px] lg:mt-7 lg:px-10 lg:py-8 lg:text-[16px]">
+                Telth Healthcare Private Limited is a healthcare company bringing health checks, doctor consultations, care coordination and wellness support into one membership experience.
+              </p>
+              <Btn to={ROUTES.ecosystem} className="mt-auto self-start !min-h-[56px] !rounded-[13px] !bg-[#0b5fff] !px-7 !py-3 !text-[16px] !font-medium !shadow-none hover:!bg-[#084ed1] sm:!min-h-[60px] sm:!px-8 sm:!text-[18px] lg:!min-h-[48px] lg:!px-6 lg:!text-[16px]">
+                Explore Ecosystem
+              </Btn>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-[#0b1025] py-20 text-white sm:py-24 lg:py-28">
-        <img src={partnersArtwork} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-40" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0b1025]/90 via-[#0b1025]/75 to-[#0b1025]/95" />
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#94bdf8] via-[#80abf1] to-[#4f89f2] py-12 sm:py-14 lg:py-16">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-12 h-80 w-80 rounded-full bg-[#8cb6ff]/30 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -left-14 top-0 h-36 w-36 rounded-full border border-white/45" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 -right-10 h-40 w-40 rounded-full border border-white/45" />
         <Container>
           <Reveal className="text-center">
-            <p className="font-open text-[12px] font-bold uppercase tracking-[0.18em] text-sky-300">Platform</p>
-            <h2 className="mt-3 font-franklin text-[32px] font-semibold tracking-[-0.025em] text-white sm:text-[40px]">Four Purpose-Built Applications</h2>
+            <p className="font-serif text-[16px] font-bold uppercase tracking-[0.12em] text-[#111827] sm:text-[17px]">Platform</p>
+            <h2 className="mt-2 font-serif text-[28px] font-bold leading-tight tracking-[-0.015em] text-[#080b12] sm:text-[34px]">Four Purpose Built Applications</h2>
           </Reveal>
-          <div className="mx-auto mt-8 flex max-w-max flex-wrap justify-center gap-2 rounded-full border border-white/10 bg-white/[0.06] p-1.5" role="tablist" aria-label="TELTH applications">
+          <div className="mx-auto mt-6 flex max-w-max flex-wrap justify-center gap-2 rounded-full border border-white/70 bg-white/55 p-1.5 shadow-sm backdrop-blur lg:gap-8 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none" role="tablist" aria-label="TELTH applications">
             {applications.map(({ label, icon: Icon, tone }, index) => (
-              <button key={label} id={`application-tab-${index}`} type="button" role="tab" aria-selected={activeApplication === index} aria-controls="application-panel" onClick={() => setActiveApplication(index)} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition ${activeApplication === index ? `${applicationThemes[tone as keyof typeof applicationThemes].selectedTab} shadow-lg` : "text-slate-300 hover:bg-white/10 hover:text-white"}`}>
-                <Icon className="h-4 w-4" aria-hidden="true" />{label}
+              <button key={label} id={`application-tab-${index}`} type="button" role="tab" aria-selected={activeApplication === index} aria-controls="application-panel" onClick={() => setActiveApplication(index)} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-[14px] font-semibold transition sm:min-h-[52px] sm:px-6 sm:text-[16px] lg:min-h-[48px] lg:min-w-[180px] lg:justify-center lg:px-5 lg:text-[15px] ${activeApplication === index ? `${applicationThemes[tone as keyof typeof applicationThemes].selectedTab} shadow-lg` : "border border-white/25 bg-[#4d80d3]/45 text-white/80 hover:bg-white/25 hover:text-white"}`}>
+                <Icon className="h-4 w-4 lg:h-5 lg:w-5" aria-hidden="true" />{label}
               </button>
             ))}
           </div>
           <Reveal key={application.title} delay={80}>
-            <div id="application-panel" role="tabpanel" aria-labelledby={`application-tab-${activeApplication}`} className="mx-auto mt-7 max-w-[1000px] rounded-[28px] border border-white/10 bg-[#0c1328]/65 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.28)] backdrop-blur sm:p-7 lg:p-9">
-              <div className="grid min-h-[420px] items-center gap-8 px-1 py-2 sm:px-2 lg:grid-cols-[minmax(0,1fr)_240px]">
-                <div className="flex h-full flex-col justify-start">
-                  <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${applicationTheme.badge}`}><ApplicationIcon className="h-6 w-6" aria-hidden="true" /></span>
-                  <h3 className="mt-5 font-franklin text-[26px] font-bold text-white">{application.title}</h3>
-                  <p className="mt-3 max-w-[480px] text-[14px] leading-[1.55] text-slate-300">{application.text}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">{application.features.map((feature) => <span key={feature} className={`rounded-full border px-3 py-1.5 text-[11px] ${applicationTheme.chip}`}>{feature}</span>)}</div>
-                  <Btn to={application.to} arrow className={`mt-7 self-start !rounded-[10px] !px-4 !py-2 !text-[12px] md:mt-auto ${applicationTheme.button}`}>Explore {application.title}</Btn>
+            <div id="application-panel" role="tabpanel" aria-labelledby={`application-tab-${activeApplication}`} className="mx-auto mt-5 max-w-[1020px] rounded-[26px] border border-white/30 bg-gradient-to-br from-[#7799d6] via-[#648bd2] to-[#6087cf] p-4 text-white shadow-[0_18px_50px_rgba(42,90,170,0.2)] sm:p-6 lg:px-[64px] lg:py-5">
+              <div className="grid min-h-[390px] items-center gap-5 px-1 py-1 sm:px-2 lg:min-h-[410px] lg:grid-cols-[minmax(0,1fr)_190px] lg:gap-8">
+                <div className="flex h-full max-w-[560px] flex-col justify-start lg:py-2">
+                  <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${applicationTheme.badge} lg:h-14 lg:w-14`}><ApplicationIcon className="h-5 w-5 lg:h-7 lg:w-7" aria-hidden="true" /></span>
+                  <h3 className="mt-4 font-serif text-[26px] font-bold text-white sm:text-[32px] lg:mt-4 lg:text-[34px]">{application.title}</h3>
+                  <p className="mt-3 max-w-[560px] text-[15px] leading-[1.6] text-white sm:text-[17px] lg:mt-3 lg:text-[16px] lg:leading-[1.65]">{application.text}</p>
+                  <div className="mt-4 flex max-w-[500px] flex-wrap gap-2.5 lg:mt-5 lg:gap-2">{application.features.map((feature) => <span key={feature} className={`rounded-full border px-3.5 py-1.5 text-[12px] sm:text-[14px] lg:px-3 lg:py-1.5 lg:text-[13px] ${applicationTheme.chip}`}>{feature}</span>)}</div>
+                  <Btn to={application.to} arrow className={`mt-6 self-start !min-h-[46px] !rounded-[11px] !px-5 !py-2 !text-[14px] md:mt-auto lg:!mt-6 lg:!min-h-[44px] lg:!px-6 lg:!py-2 lg:!text-[15px] ${applicationTheme.button}`}>Explore {application.title}</Btn>
                 </div>
-                <div className="relative mx-auto w-full max-w-[210px] lg:mx-0">
-                  <div aria-hidden="true" className={`absolute -inset-4 rounded-[36px] blur-2xl ${applicationTheme.imageHalo}`} />
-                  <img src={application.image} alt={`${application.title} app screen preview`} loading="lazy" decoding="async" className="relative aspect-[0.48] w-full rounded-[24px] border-[5px] border-[#090d1b] bg-white object-cover object-top shadow-[0_18px_42px_rgba(0,0,0,0.38)] transition duration-500 hover:-translate-y-2 hover:rotate-1 hover:shadow-[0_25px_55px_rgba(0,0,0,0.48)]" />
+                <div key={application.title} className="application-phone-enter relative mx-auto w-full max-w-[200px] lg:max-w-[190px] lg:mx-0">
+                  <div aria-hidden="true" className={`absolute -inset-3 rounded-[30px] blur-xl ${applicationTheme.imageHalo}`} />
+                  <img src={application.image} alt={`${application.title} app screen preview`} loading="lazy" decoding="async" className="relative aspect-[0.45] w-full rounded-[20px] border-[3px] border-white bg-white object-cover object-top shadow-[0_10px_24px_rgba(29,57,105,0.22)] transition duration-500 hover:-translate-y-1 hover:rotate-1 hover:shadow-[0_16px_30px_rgba(29,57,105,0.3)]" />
                 </div>
               </div>
             </div>
@@ -591,72 +412,72 @@ export default function HomePageRedesign() {
         </Container>
       </section>
 
-      <section className="bg-white py-20 sm:py-24 lg:py-28">
+      <section className="relative bg-white py-20 sm:py-24 lg:py-28">
         <Container>
-          <Reveal className="text-center"><p className="font-open text-xs font-bold uppercase tracking-[0.17em] text-[#2860e9]">Why TELTH</p><h2 className="mt-3 font-franklin text-[32px] font-semibold tracking-[-0.025em] text-[#111a32] sm:text-[40px]">Why Healthcare Organizations <span className="text-[#2860e9]">Choose TELTH</span></h2></Reveal>
-          <div className="mx-auto mt-10 grid max-w-[1040px] gap-4 sm:grid-cols-2 lg:grid-cols-3">{organizationReasons.map(({ icon: Icon, title, text }, index) => <Reveal key={title} delay={index * 45} className="h-full"><article className="h-full rounded-[20px] border border-[#edf1f8] bg-[#f7f9fc] p-6 transition hover:-translate-y-1 hover:shadow-lg"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eaf1ff] text-[#2860e9]"><Icon className="h-5 w-5" aria-hidden="true" /></span><h3 className="mt-4 font-franklin text-[17px] font-semibold text-[#111a32]">{title}</h3><p className="mt-2 text-[13px] leading-6 text-[#71809e]">{text}</p></article></Reveal>)}</div>
+          <Reveal className="text-center"><p className="font-open text-[14px] font-semibold uppercase tracking-[0.16em] text-[#2860e9] sm:text-[17px]">Why Telth</p><h2 className="mt-4 font-serif text-[30px] font-medium leading-[1.2] text-black sm:text-[36px]">Why Healthcare Organizations<br />Choose <span className="text-[#2860e9]">Telth</span></h2></Reveal>
+          <div className="mx-auto mt-12 grid max-w-[1124px] gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">{organizationReasons.map(({ icon: Icon, title, text }, index) => <Reveal key={title} delay={index * 45} className="h-full"><article className="relative isolate h-full min-h-[260px] overflow-hidden rounded-[22px] bg-[radial-gradient(ellipse_at_55%_63%,#0b3f9e_0%,#061532_37%,#000_72%)] px-6 pb-7 pt-6 text-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(19,64,155,.24)] sm:min-h-[298px] sm:px-9 sm:pt-8 lg:min-h-[238px] lg:px-6 lg:pb-6 lg:pt-6"><div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[34%] bg-gradient-to-t from-[#858187]/90 to-transparent" /><span className="flex h-[60px] w-[60px] items-center justify-center rounded-[15px] bg-[#303030] text-white lg:h-12 lg:w-12 lg:rounded-xl"><Icon className="h-8 w-8 lg:h-6 lg:w-6" strokeWidth={1.6} aria-hidden="true" /></span><h3 className="mt-6 font-serif text-[19px] font-semibold leading-tight text-white sm:text-[22px] lg:mt-4 lg:text-[18px]">{title}</h3><p className="mt-3 text-[14px] leading-[1.65] text-white sm:text-[16px] lg:mt-2 lg:text-[14px] lg:leading-[1.55]">{text}</p></article></Reveal>)}</div>
         </Container>
       </section>
 
-      <section className="overflow-hidden bg-[#f6f9fd] py-16 sm:py-20">
-        <Container>
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <Reveal dir="left">
-              <p className="font-open text-xs font-bold uppercase tracking-[0.17em] text-[#2860e9]">Powered by THOS</p>
-              <h2 className="mt-3 max-w-[560px] font-franklin text-[32px] font-semibold leading-tight text-[#111a32] sm:text-[40px]">
-                The <span className="text-[#2860e9]">Intelligent Digital Foundation</span> of Healthcare
+      <section className="overflow-hidden bg-white py-10 sm:py-14">
+        <div className="mx-auto grid w-full max-w-[1660px] items-stretch gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:gap-8 lg:px-0">
+          <Reveal dir="left" className="h-full">
+            <div className="flex min-h-[480px] flex-col justify-center rounded-[34px] bg-white px-7 py-10 shadow-[10px_0_22px_-10px_rgba(0,0,0,.35)] sm:min-h-[520px] sm:rounded-[48px] sm:px-12 lg:min-h-[560px] lg:rounded-[48px] lg:pl-[90px] lg:pr-[56px]">
+              <p className="font-open text-[14px] font-bold uppercase tracking-[0.17em] text-[#2860e9] sm:text-[17px]">Powered by THOS</p>
+              <h2 className="mt-6 max-w-[600px] font-serif text-[32px] font-medium leading-[1.35] text-[#111a32] sm:text-[40px] lg:text-[42px]">
+                The <span className="text-[#2860e9]">Intelligent</span><br />Digital Foundation<br />of Healthcare
               </h2>
-              <p className="mt-5 max-w-[540px] text-[15px] leading-7 text-[#687794]">
+              <p className="mt-6 max-w-[620px] text-[15px] leading-[1.7] text-[#687794] sm:text-[17px] lg:text-[18px]">
                 Telth brings patients, providers, care managers, technology, and healthcare services together through one intelligent ecosystem that simplifies every stage of the care journey.
               </p>
-              <Btn to={ROUTES.thos} className="mt-7 !rounded-[10px] !bg-[#2860e9]">Explore THOS</Btn>
-            </Reveal>
-            <Reveal dir="right" delay={90}>
-              <div className="relative mx-auto aspect-[1.27] w-full overflow-hidden rounded-[28px] bg-black shadow-[0_22px_65px_rgba(31,49,93,0.16)]">
-                <img src={thosArtwork} alt="Purple illuminated THOS platform artwork" loading="lazy" decoding="async" className="thos-artwork-drift absolute inset-0 h-full w-full object-cover" />
-                <div className="absolute inset-x-[15%] top-[13%] bottom-[13%] grid grid-cols-2 grid-rows-3 gap-2.5 sm:gap-3">
-                  {thosFeatures.map(({ icon: Icon, title, color, badge }, index) => (
-                    <div key={title} className={`thos-feature-float flex flex-col justify-between rounded-[12px] border border-white/20 bg-white/[0.40] p-2.5 backdrop-blur-[2px] sm:rounded-[16px] sm:p-4 ${thosBlinkStep < thosFeatures.length && index <= thosBlinkStep ? "thos-feature-active" : ""}`}>
-                      <span className={`flex h-7 w-7 items-center justify-center rounded-lg ${badge} ${color} sm:h-9 sm:w-9`}>
-                        <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.8} aria-hidden="true" />
-                      </span>
-                      <span className="text-[9px] font-semibold leading-tight text-[#0f172a] sm:text-[12px]">{title}</span>
-                    </div>
-                  ))}
-                </div>
+              <Btn to={ROUTES.thos} className="mt-7 self-start !min-h-[52px] !rounded-[12px] !bg-[#2860e9] !px-7 !text-[15px]">Explore THOS</Btn>
+            </div>
+          </Reveal>
+          <Reveal dir="right" delay={90} className="h-full">
+            <div className="relative min-h-[480px] overflow-hidden bg-white sm:min-h-[520px] lg:min-h-[560px] lg:rounded-[48px]">
+              <div className="absolute inset-0 overflow-hidden rounded-l-[72px] bg-black lg:rounded-[48px]">
+                <img src={thosArtwork} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
               </div>
-            </Reveal>
-          </div>
-        </Container>
+              <div className="relative z-10 mx-auto grid max-w-[640px] grid-cols-2 gap-3 px-4 pt-5 sm:gap-4 sm:px-6 lg:pt-[56px]">
+                {thosFeatures.map(({ icon: Icon, title, color, badge }, index) => (
+                  <div key={title} className={`thos-feature-float ${index === 1 ? "thos-feature-green" : ""} ${index < litThosCount ? "thos-feature-lit" : ""} flex min-h-[108px] flex-col justify-between rounded-[18px] border border-white/30 bg-white/40 p-4 shadow-[0_2px_10px_rgba(63,100,155,.13)] backdrop-blur-sm sm:min-h-[140px] sm:p-5 lg:min-h-[132px] lg:p-5 ${index === 0 ? "border-[#9fc0ff]" : index === 1 ? "border-[#a6e8ce]" : ""}`}>
+                    <span className={`flex h-10 w-10 items-center justify-center rounded-[13px] ${badge} ${color} sm:h-12 sm:w-12`}>
+                      <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.8} aria-hidden="true" />
+                    </span>
+                    <span className="text-[13px] font-semibold leading-tight text-[#0f172a] sm:text-[15px]">{title}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
-      <section className="bg-white py-20 sm:py-24">
+      <section className="relative isolate overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
         <Container>
-          <Reveal className="text-center"><p className="font-open text-xs font-bold uppercase tracking-[0.17em] text-[#2860e9]">Built for</p><h2 className="mt-3 font-franklin text-[32px] font-semibold text-[#111a32] sm:text-[40px]">Built for Every <span className="text-[#2860e9]">Stakeholder</span> in Healthcare</h2></Reveal>
-          <div className="mx-auto mt-10 grid max-w-[900px] grid-cols-2 gap-4 sm:grid-cols-4">{stakeholders.map(({ icon: Icon, title }, index) => <Reveal key={title} delay={index * 35}><div className="flex min-h-[118px] flex-col items-center justify-center gap-3 rounded-[20px] bg-[#f7f9fc] p-4 text-center transition hover:bg-[#eef4ff] hover:shadow-md"><Icon className="h-8 w-8 text-[#2860e9]" strokeWidth={1.6} aria-hidden="true" /><h3 className="text-[13px] font-semibold text-[#17223d]">{title}</h3></div></Reveal>)}</div>
+          <Reveal className="relative z-10 text-center"><p className="font-open text-[14px] font-semibold uppercase tracking-[0.16em] text-[#2860e9] sm:text-[17px]">Built for</p><h2 className="mt-4 font-serif text-[30px] font-medium leading-[1.2] text-black sm:text-[38px]">Built for Every <span className="text-[#2860e9]">Stakeholder</span><br />in Healthcare</h2></Reveal>
+          <div className="relative z-10 mx-auto mt-12 grid max-w-[982px] grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-[50px] lg:gap-y-[34px]">{stakeholders.map(({ icon: Icon, title }, index) => <Reveal key={title} delay={index * 35}><div className="flex min-h-[145px] flex-col items-center justify-center gap-4 rounded-[22px] border border-[#dbe6ff] bg-[#fdfdff] p-5 text-center text-[#17223d] shadow-[inset_0_0_18px_rgba(76,126,220,.14),0_8px_22px_rgba(43,94,180,.16)] transition duration-300 hover:-translate-y-1 hover:shadow-[inset_0_0_20px_rgba(76,126,220,.2),0_12px_26px_rgba(43,94,180,.22)] sm:min-h-[180px] sm:gap-5 lg:min-h-[146px] lg:gap-3 lg:p-4"><Icon className="h-9 w-9 text-[#2860e9] sm:h-11 sm:w-11 lg:h-7 lg:w-7" strokeWidth={1.6} aria-hidden="true" /><h3 className="text-[14px] font-medium text-[#17223d] sm:text-[17px] lg:text-[13px]">{title}</h3></div></Reveal>)}</div>
         </Container>
       </section>
 
-      <section className="relative isolate overflow-hidden bg-[#070b16] py-20 text-white sm:py-24">
-        <img src={partnersArtwork} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-90" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#070b16]/55 via-[#070b16]/25 to-[#070b16]/65" />
+      <section className="relative overflow-hidden bg-white py-16 text-[#111827] sm:py-20">
         <Container>
           <Reveal className="text-center">
-            <p className="font-open text-[13px] font-semibold uppercase tracking-[0.18em] text-white/90">Partnerships</p>
-            <h2 className="mx-auto mt-3 max-w-[1200px] font-franklin text-[32px] font-semibold leading-[1.25] text-white sm:text-[48px]">
-              Together, We Can Build the Future of Connected Healthcare.
+            <p className="font-open text-[13px] font-semibold uppercase tracking-[0.14em] text-[#2860e9]">Partnerships</p>
+            <h2 className="mx-auto mt-3 max-w-[900px] font-serif text-[30px] font-medium leading-[1.2] text-[#111] sm:text-[36px] lg:text-[28px]">
+              Together we can build the future of connected healthcare.
             </h2>
-            <div className="mx-auto mt-9 grid max-w-[1140px] grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-[40px]">
+            <div className="mx-auto mt-9 grid max-w-[912px] grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-[28px]">
               {partnerImages.map(({ src, alt, title, description }, index) => (
                 <Reveal key={alt} delay={(index % 3) * 70}>
                   <div
                     tabIndex={0}
                     aria-label={`${title}: ${description}`}
-                    className="group relative aspect-[1.5] overflow-hidden rounded-[16px] shadow-[0_14px_35px_rgba(0,0,0,0.28)] outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070b16] sm:rounded-[20px]"
+                    className="group relative aspect-[1.5] overflow-hidden rounded-[20px] shadow-[0_8px_22px_rgba(23,50,94,.12)] outline-none transition-shadow duration-300 hover:shadow-[0_14px_30px_rgba(23,50,94,.2)] focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 sm:rounded-[24px]"
                   >
                     <img src={src} alt={alt} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04] group-focus-visible:scale-[1.04]" />
-                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100" />
-                    <div className="absolute inset-x-0 bottom-0 translate-y-0 bg-black/65 px-4 py-3 text-left opacity-100 transition-all duration-300 sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-visible:translate-y-0 sm:group-focus-visible:opacity-100">
+                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                    <div className="absolute inset-x-0 bottom-0 translate-y-2 bg-black/70 px-4 py-2.5 text-left opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
                       <p className="text-sm font-semibold leading-tight text-white">{title}</p>
                       <p className="mt-1 text-xs leading-snug text-white/80">{description}</p>
                     </div>
@@ -670,25 +491,29 @@ export default function HomePageRedesign() {
       </section>
 
       <section className="bg-white py-14 sm:py-16 lg:py-20">
-        <Container className="max-w-[1360px]">
-          <div className="relative mx-auto flex min-h-[420px] max-w-[1280px] items-center justify-center overflow-hidden rounded-[28px] bg-[#101b34] px-6 py-16 text-center text-white sm:min-h-[480px] sm:rounded-[32px] sm:px-12 lg:min-h-[517px] lg:px-20">
-            <img src={getStartedArtwork} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0b1225]/35 via-transparent to-[#0b1225]/25" />
+        <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-0">
+          <div className="relative mx-auto flex min-h-[430px] items-center justify-center overflow-hidden rounded-[30px] bg-gradient-to-br from-[#91bff7] via-[#73a2e4] to-[#36578f] px-6 py-16 text-center text-[#10254a] sm:min-h-[500px] sm:rounded-[40px] sm:px-12 lg:min-h-[454px] lg:px-16 lg:py-12">
+            <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-14 h-44 w-44 rounded-full border border-white/55 bg-white/10" />
+            <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 -right-14 h-48 w-48 rounded-full border border-white/45 bg-[#274980]/20" />
+            <div aria-hidden="true" className="cta-orbit-dot absolute left-[19%] top-[42%] h-12 w-12 rounded-full border border-white/60" />
+            <div aria-hidden="true" className="cta-orbit-dot cta-orbit-dot-delay absolute left-[23%] top-[61%] h-5 w-5 rounded-full border border-white/60" />
+            <div aria-hidden="true" className="cta-orbit-dot absolute right-[19%] top-[42%] h-12 w-12 rounded-full border border-white/60" />
+            <div aria-hidden="true" className="cta-orbit-dot cta-orbit-dot-delay absolute right-[23%] top-[61%] h-5 w-5 rounded-full border border-white/60" />
             <Reveal className="relative z-10 flex w-full flex-col items-center">
-              <p className="font-open text-[12px] font-semibold uppercase tracking-[0.16em] text-[#60a5fa] sm:text-[14px]">Get Started</p>
-              <h2 className="mt-5 max-w-[900px] font-franklin text-[32px] font-semibold leading-[1.08] text-white sm:text-[46px] lg:text-[56px]">
-                Build the Future of Connected Healthcare With TELTH
+              <p className="font-open text-[13px] font-semibold uppercase tracking-[0.16em] text-[#163460] sm:text-[16px] lg:text-[14px]">Get Started</p>
+              <h2 className="mt-7 max-w-[960px] font-serif text-[30px] font-medium leading-[1.2] text-[#10254a] sm:text-[40px] lg:text-[32px]">
+                Build the Future of Connected Healthcare<br />With TELTH
               </h2>
-              <p className="mt-5 max-w-[540px] text-[15px] leading-[1.7] text-slate-300 sm:text-[18px]">
-                Explore the TELTH ecosystem, discover our technologies, and connect with us to explore a partnership.
+              <p className="mt-7 max-w-[900px] text-[17px] leading-[1.55] text-[#10254a] sm:text-[21px] lg:text-[22px]">
+                Explore the TELTH ecosystem, discover our technologies, or<br className="hidden sm:block" /> connect with us to explore a partnership.
               </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-                <Btn to={ROUTES.ecosystem} className="!rounded-[12px] !bg-[#2563eb] !px-7 !text-[14px] !shadow-none hover:!bg-[#1d4ed8]">Explore Our Ecosystem</Btn>
-                <Btn to={ROUTES.partnership} className="!rounded-[12px] !bg-[#2563eb] !px-7 !text-[14px] !shadow-none hover:!bg-[#1d4ed8]">Work With Telth</Btn>
+              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6 lg:mt-8">
+                <Btn to={ROUTES.ecosystem} className="!min-h-[62px] !rounded-[14px] !bg-[#0b5fff] !px-8 !text-[16px] !shadow-none hover:!bg-[#084ed1] sm:!min-h-[80px] sm:!min-w-[320px] sm:!text-[20px] lg:!min-h-[64px] lg:!min-w-[256px] lg:!text-[16px]">Explore Our Ecosystem</Btn>
+                <Btn to={ROUTES.partnership} variant="white" className="!min-h-[62px] !rounded-[14px] !px-8 !text-[16px] !font-medium !text-[#0b5fff] !shadow-none sm:!min-h-[80px] sm:!min-w-[260px] sm:!text-[20px] lg:!min-h-[64px] lg:!min-w-[208px] lg:!text-[16px]">Work With Telth</Btn>
               </div>
             </Reveal>
           </div>
-        </Container>
+        </div>
       </section>
     </>
   );

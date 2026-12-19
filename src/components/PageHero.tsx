@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { IMG } from "../assets/slots";
 import { Reveal } from "./ui";
 
-/** Rounded hero panel used by the content pages: eyebrow, headline, intro, optional actions. */
+/** Shared intro panel for secondary pages in the Updated Website design. */
 export default function PageHero({
   eyebrow,
   title,
@@ -19,8 +19,8 @@ export default function PageHero({
   contentClassName?: string;
 }) {
   return (
-    <div className="mx-auto mt-3 w-full max-w-[1332px] px-3 sm:px-5">
-      <div className="relative overflow-hidden rounded-[22px] bg-soft px-5 py-14 sm:rounded-[27px] sm:px-10 sm:py-20 lg:py-24">
+    <div className="mx-auto mt-5 w-full max-w-[1440px] px-5 sm:px-8 lg:px-[72px]">
+      <div className="relative overflow-hidden rounded-2xl border border-[#e7ecfa] bg-gradient-to-br from-[#f2f6ff] via-white to-[#f7f3ff] px-5 py-14 shadow-[0_18px_55px_-42px_rgba(34,72,158,.35)] sm:px-10 sm:py-20 lg:py-24">
         <img src={IMG.blobTR} alt="" aria-hidden="true"
           className="pointer-events-none absolute -right-6 -top-6 w-24 animate-float opacity-70 sm:-right-4 sm:-top-4 sm:w-36 lg:w-44" />
         <img src={IMG.blobDL} alt="" aria-hidden="true"

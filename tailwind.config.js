@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        franklin: ['"Libre Franklin"', "system-ui", "sans-serif"],
+        franklin: ['"LT Superior Serif"', '"LT Superior"', "Georgia", "serif"],
         open: ['"Open Sans"', "system-ui", "sans-serif"],
       },
       colors: {

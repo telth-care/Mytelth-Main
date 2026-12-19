@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, Image as ImageIcon, type LucideIcon } from "lucide-react";
 import { isExternal } from "../lib/links";
 
 /* ------------------------------------------------------------------ *
@@ -55,8 +55,26 @@ export function Reveal({
  *  Layout helpers                                                     *
  * ------------------------------------------------------------------ */
 export const Container = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 ${className}`}>{children}</div>
+  <div className={`mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10 ${className}`}>{children}</div>
 );
+
+export function ArtworkPlaceholder({ label, className = "" }: { label: string; className?: string }) {
+  return (
+    <div
+      role="img"
+      aria-label={`${label} artwork placeholder`}
+      className={`relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-2xl border border-dashed border-[#b9c8ec] bg-[radial-gradient(circle_at_20%_20%,rgba(96,132,232,.14),transparent_42%),radial-gradient(circle_at_82%_78%,rgba(152,113,221,.14),transparent_38%),linear-gradient(135deg,#f5f8ff,#fff 55%,#faf7ff)] p-6 text-center ${className}`}
+    >
+      <div className="flex max-w-xs flex-col items-center">
+        <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-white bg-white/85 text-[#526bc1] shadow-sm">
+          <ImageIcon className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <span className="mt-4 font-franklin text-sm font-semibold text-[#25365c]">Image placeholder</span>
+        <span className="mt-1 text-xs leading-5 text-slate-500">{label}</span>
+      </div>
+    </div>
+  );
+}
 
 export function Section({
   children,
@@ -140,7 +158,7 @@ export function SectionTitle({
 type Variant = "primary" | "ghost" | "ghostLight" | "white";
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-gradient-to-br from-brand to-brand-dark text-white shadow-[0_10px_24px_-10px_rgba(37,99,235,.7)] hover:shadow-[0_16px_32px_-10px_rgba(37,99,235,.8)]",
+    "bg-[#2457e8] text-white shadow-none hover:bg-[#1745cf]",
   ghost: "border border-slate-300 bg-white text-ink hover:border-brand hover:text-brand hover:shadow-card",
   ghostLight: "border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20 hover:border-white/50",
   white: "bg-white text-ink hover:shadow-[0_14px_30px_-12px_rgba(255,255,255,.5)]",
@@ -236,7 +254,7 @@ export function FeatureCard({
 }) {
   const body = (
     <div
-      className={`card-hover h-full rounded-[20px] border p-6 sm:p-7 ${
+      className={`card-hover h-full rounded-2xl border p-6 sm:p-7 ${
         dark ? "border-white/10 bg-white/[0.06] backdrop-blur" : "border-slate-100 bg-white shadow-card"
       }`}
     >

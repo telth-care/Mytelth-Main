@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Activity, ArrowRight, BrainCircuit, FileText, HeartPulse, House, Link2, MonitorSmartphone, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CircleDot, Heart, House, MonitorSmartphone, PanelsTopLeft, Plus, Sparkles, Waypoints } from "lucide-react";
 import { Btn, Container, Eyebrow, Reveal, Section, SectionTitle } from "../components/ui";
 import TechnologyEnquiryForm from "../components/TechnologyEnquiryForm";
-import { IMG } from "../assets/slots";
 import { ROUTES } from "../lib/links";
 import cardioDevice from "../assets/Group 596.png";
 import diaDevice from "../assets/Group 597.png";
@@ -12,12 +11,12 @@ import healthConnectDashboard from "../assets/connect360.png";
 import humanMonitoringImage from "../assets/human.png";
 
 const LAYERS = [
-  { icon: Link2, name: "Connect", text: "Bring compatible ECG, glucose, blood-pressure, vital-sign and respiratory measurements into a unified patient record through validated device integrations." },
-  { icon: Activity, name: "Monitor", text: "Review longitudinal trends, configurable thresholds, device connectivity and patient-reported information in patient and clinician interfaces." },
-  { icon: BrainCircuit, name: "Assist with AI", text: "Support prioritization, summaries and review workflows where models are validated for their intended use. Clinical decisions remain with qualified professionals." },
-  { icon: HeartPulse, name: "Coordinate", text: "Route relevant findings to the assigned care manager, physician or care team using defined escalation and acknowledgment workflows." },
-  { icon: House, name: "Extend Care@Home", text: "Support chronic-care follow-up, remote monitoring programs and continuity between home, clinic, kiosk and hub." },
-  { icon: FileText, name: "Document", text: "Associate monitoring reports with G Med ID and governed records on RootCloud, subject to patient consent and role-based access." },
+  { icon: Waypoints, name: "Connect", text: "Bring compatible ECG, glucose, blood-pressure, vital-sign and respiratory measurements into a unified patient record through validated device integrations." },
+  { icon: CircleDot, name: "Monitor", text: "Review longitudinal trends, configurable thresholds, device connectivity and patient-reported information in patient and clinician interfaces." },
+  { icon: Sparkles, name: "Assist with AI", text: "Support prioritization, summaries and review workflows where models are validated for their intended use. Clinical decisions remain with qualified professionals." },
+  { icon: Heart, name: "Coordinate", text: "Route relevant findings to the assigned care manager, physician or care team using defined escalation and acknowledgment workflows." },
+  { icon: ArrowUpRight, name: "Extend Care@Home", text: "Support chronic-care follow-up, remote monitoring programs and continuity between home, clinic, kiosk and hub." },
+  { icon: PanelsTopLeft, name: "Document", text: "Associate monitoring reports with G Med ID and governed records on RootCloud, subject to patient consent and role-based access." },
 ];
 
 const ARCH = [
@@ -34,6 +33,7 @@ const DEVICE_FAMILY = [
   { name: "BPGuard AI™", type: "Blood pressure", text: "Connected blood-pressure readings for review in a longitudinal monitoring view.", image: vitalDevice },
   { name: "VitalGuard AI™", type: "Multiparameter", text: "Multiple vital-sign inputs assembled into a unified longitudinal monitoring view.", image: vitalDevice },
   { name: "RespiraGuard AI™", type: "Respiratory", text: "Respiratory monitoring integrations where supported by the selected device and care pathway.", image: respiraDevice },
+  { name: "HealthConnect 360", type: "Software Platform", text: "Unified device connectivity, monitoring, care-team workflows and physician access, powered by THOS.", image: healthConnectDashboard },
 ];
 
 const REQUIREMENT_GROUPS = {
@@ -77,21 +77,35 @@ export default function HealthConnect360Page() {
       </Container>
     </Section>
 
-    <Section className="bg-white">
-      <Container><SectionTitle center eyebrow="The Connected-Care Layer" title="From health signals to a coordinated response." text="HealthConnect 360 is the proposed remote monitoring and care coordination experience. TELTH HealthGuard AI identifies the wearable-device family; THOS Health Connect OS provides the software and integration layer." />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{LAYERS.map(({ icon: Icon, name, text }) => <Reveal key={name} className="h-full"><article className="h-full rounded-2xl border border-slate-100 bg-white p-5 shadow-sm"><span className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-100 text-violet-600"><Icon size={20} /></span><h3 className="mt-3 font-franklin text-[16px] font-semibold text-slate-800">{name}</h3><p className="mt-2 text-[12px] leading-[1.7] text-slate-600">{text}</p></article></Reveal>)}</div>
+    <Section className="bg-white py-8 sm:py-10 lg:py-12">
+      <Container>
+        <div className="mx-auto max-w-[890px] text-center">
+          <p className="font-open text-[11px] font-semibold uppercase tracking-[0.08em] text-blue-600 sm:text-[12px]">The Connected-Care Layer</p>
+          <h2 className="mt-3 font-franklin text-[23px] font-semibold leading-tight text-slate-950 sm:text-[27px]">From health signals to a coordinated response.</h2>
+          <p className="mx-auto mt-4 max-w-[690px] text-[11px] leading-[1.65] text-slate-600 sm:text-[12px]">HealthConnect 360 is the proposed remote monitoring and care coordination experience. TELTH HealthGuard AI identifies the wearable-device family; THOS Health Connect OS provides the software and integration layer.</p>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-[1100px] gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-10">
+          {LAYERS.map(({ icon: Icon, name, text }, index) => <Reveal key={name} className="h-full"><article className="h-full min-h-[220px] rounded-[19px] border border-slate-200/90 bg-white p-4 shadow-[0_2px_8px_rgba(15,23,42,.12),inset_0_1px_3px_rgba(15,23,42,.04)] sm:min-h-[260px] sm:p-5"><span className="flex h-12 w-12 items-center justify-center rounded-[10px] bg-[#f0e9ff] text-blue-500 sm:h-[58px] sm:w-[58px]"><Icon size={25} strokeWidth={2.6} className={index % 2 === 0 ? "text-cyan-500" : "text-blue-500"} /></span><h3 className="mt-3 font-franklin text-[17px] font-medium text-slate-700 sm:mt-4 sm:text-[22px]">{name}</h3><p className="mt-2.5 text-[12px] leading-[1.7] text-slate-600 sm:mt-3 sm:text-[14px]">{text}</p></article></Reveal>)}
+        </div>
       </Container>
     </Section>
 
-    <Section className="bg-slate-50">
-      <Container><SectionTitle center eyebrow="THOS Operating Architecture" title="One operating system. Multiple points of care." text="A modular architecture designed to link patient devices with TELTH’s clinical and service ecosystem." />
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{ARCH.map(([n, title, text]) => <Reveal key={n}><li className="relative h-full rounded-xl border border-blue-100 bg-white px-4 pb-4 pt-6 text-center"><span className="absolute -top-3 left-1/2 flex h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white shadow">{n}</span><h3 className="font-franklin text-[12px] font-bold text-slate-800">{title}</h3><p className="mt-2 text-[10px] leading-[1.55] text-slate-500">{text}</p></li></Reveal>)}</ol>
+    <Section className="bg-white py-8 sm:py-10 lg:py-12">
+      <Container>
+        <div className="mx-auto max-w-[1080px] text-center">
+          <p className="font-open text-[12px] font-semibold uppercase tracking-[0.09em] text-blue-600 sm:text-[13px]">THOS Operating Architecture</p>
+          <h2 className="mt-3 font-franklin text-[26px] font-semibold leading-tight text-slate-950 sm:text-[30px]">One operating system. Multiple points of care.</h2>
+          <p className="mx-auto mt-4 text-[13px] leading-relaxed text-slate-700 sm:text-[14px]">A modular architecture designed to link patient devices with TELTH’s clinical and service ecosystem.</p>
+        </div>
+        <ol className="mx-auto mt-8 grid max-w-[1240px] auto-rows-fr gap-x-4 gap-y-8 sm:grid-cols-2 lg:mt-10 lg:grid-cols-5 lg:gap-x-5">
+          {ARCH.map(([n, title, text]) => <Reveal key={n} className="h-full"><li className="relative h-full min-h-[138px] rounded-[7px] border border-blue-200 bg-[#f5f8fc] px-4 pb-3 pt-6 text-center"><span className="absolute -top-[22px] left-1/2 flex h-[34px] w-[34px] -translate-x-1/2 items-center justify-center rounded-full bg-[#2b70b9] text-[12px] font-semibold text-white shadow-[0_3px_8px_rgba(15,23,42,.18)]">{n}</span><h3 className="font-franklin text-[13px] font-bold text-slate-900">{title}</h3><p className="mt-2.5 text-[12px] leading-[1.65] text-slate-600">{text}</p></li></Reveal>)}
+        </ol>
       </Container>
     </Section>
 
     <Section>
       <Container><SectionTitle center eyebrow="TELTH HealthGuard AI Family" title="Purpose-built monitoring. One connected experience." text="Distinct device categories serve different clinical use cases. Product capabilities and approvals must be confirmed individually." />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">{DEVICE_FAMILY.map((device) => <Reveal key={device.name}><article className="h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_2px_8px_rgba(15,23,42,.04)]"><div className="flex aspect-[2.05/1] items-center justify-center overflow-hidden border-b border-slate-100 bg-white p-4 sm:p-5"><img src={device.image} alt={device.name} loading="lazy" className="h-full w-full scale-[1.12] object-contain" /></div><div className="min-h-32 p-5 sm:p-6"><div className="flex flex-wrap items-center gap-2.5"><h3 className="text-[15px] font-semibold text-blue-700 sm:text-base">{device.name}</h3><span className="rounded-full border border-blue-300 px-3 py-1 text-[9px] font-semibold uppercase tracking-wide text-slate-500 sm:text-[10px]">{device.type}</span></div><p className="mt-3 text-[13px] leading-[1.7] text-slate-600 sm:text-[14px]">{device.text}</p></div></article></Reveal>)}</div>
+        <div className="mt-10 grid auto-rows-fr gap-4 sm:grid-cols-2">{DEVICE_FAMILY.map((device) => <Reveal key={device.name} className="h-full"><article className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_2px_8px_rgba(15,23,42,.04)]"><div className="flex aspect-[2.05/1] items-center justify-center overflow-hidden border-b border-slate-100 bg-white p-4 sm:p-5"><img src={device.image} alt={device.name} loading="lazy" className="h-full w-full scale-[1.12] object-contain" /></div><div className="flex min-h-32 flex-1 flex-col p-5 sm:p-6"><div className="flex flex-wrap items-center gap-2.5"><h3 className="text-[15px] font-semibold text-blue-700 sm:text-base">{device.name}</h3><span className="rounded-full border border-blue-300 px-3 py-1 text-[9px] font-semibold uppercase tracking-wide text-slate-500 sm:text-[10px]">{device.type}</span></div><p className="mt-3 text-[13px] leading-[1.7] text-slate-600 sm:text-[14px]">{device.text}</p></div></article></Reveal>)}</div>
         <p className="mx-auto mt-5 max-w-4xl text-center text-[10px] leading-5 text-slate-500">Naming policy: HealthGuard AI is the wearable family; HealthConnect 360 is the patient and clinical monitoring experience; THOS is the operating platform. These capabilities remain subject to device selection, validation and approvals.</p>
       </Container>
     </Section>
@@ -102,9 +116,13 @@ export default function HealthConnect360Page() {
       </Container>
     </Section>
 
-    <Section tone="dark" bg={IMG.waveTealWide}>
-      <Container><div className="grid items-start gap-8 lg:grid-cols-[1fr_.9fr]"><div><Eyebrow light>Care@Home Continuity</Eyebrow><h2 className="mt-3 font-franklin text-3xl font-semibold !text-white">Connected monitoring is only the beginning.</h2><p className="mt-3 text-[13px] leading-6 text-slate-300">TELTH’s differentiated opportunity is not another sensor. It is the workflow that connects a patient reading to an accountable care team and documents what happened next.</p><div className="mt-5 space-y-4">{[["Patient & family experience", "See permitted trends, adherence prompts and care instructions."], ["Care manager work queue", "Track assigned patients, exceptions, acknowledgments and follow-up tasks."], ["Physician oversight", "Review clinical context and decide whether escalation or treatment changes are appropriate."], ["Clinic, kiosk and hub continuity", "Link remote readings with visits and diagnostic reports where interoperable."]].map(([title, text]) => <div key={title}><h3 className="font-franklin text-[14px] font-semibold !text-white">{title}</h3><p className="mt-1 text-[11px] leading-5 text-slate-300">{text}</p></div>)}</div></div>
-        <Reveal dir="right"><div className="rounded-2xl border border-violet-400/20 bg-violet-950/80 p-5 text-white shadow-xl"><h3 className="font-franklin text-[16px] font-semibold !text-white">Illustrative care-team worklist</h3><p className="mt-1 text-[10px] text-slate-300">Demonstration interface with fictional patients and statuses.</p><div className="mt-4 space-y-2">{[["Patient A · Cardiac trend review", "Review", "text-amber-300"], ["Patient B · CGM follow-up", "Scheduled", "text-emerald-300"], ["Patient C · BP log check", "Reviewed", "text-emerald-300"], ["Patient D · Device disconnected", "Contact", "text-orange-300"]].map(([label, status, tone]) => <div key={label} className="flex justify-between gap-3 rounded-lg bg-white/10 px-3 py-2 text-[11px]"><span>{label}</span><span className={`font-semibold ${tone}`}>{status}</span></div>)}</div><p className="mt-4 text-[10px] leading-5 text-slate-300">An alert workflow is not an emergency response service. Monitoring coverage, response times and escalation responsibility must be contractually defined.</p></div></Reveal>
+    <Section className="bg-white py-12 sm:py-16 lg:py-20">
+      <Container><div className="relative mx-auto max-w-[1012px] overflow-hidden rounded-[25px] bg-[linear-gradient(115deg,#4563a2_0%,#83b2f3_48%,#7eacf0_72%,#38568f_100%)] px-6 py-8 text-white sm:px-8 sm:py-10 lg:px-10 lg:py-11">
+        <span aria-hidden="true" className="pointer-events-none absolute -left-8 -top-10 h-24 w-24 rounded-full border border-white/20" /><span aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-24 w-24 rounded-full border border-white/20" />
+        <div className="relative grid items-center gap-8 lg:grid-cols-[.94fr_1.06fr] lg:gap-10">
+          <div><Eyebrow light>Care@Home Continuity</Eyebrow><h2 className="mt-3 max-w-[440px] font-franklin text-[26px] font-semibold leading-[1.15] !text-white sm:text-[30px]">Connected monitoring is only the beginning.</h2><p className="mt-3 max-w-[440px] text-[12px] leading-[1.8] text-white/95 sm:text-[13px]">TELTH’s differentiated opportunity is not another sensor. It is the workflow that connects a patient reading to an accountable care team and documents what happened next.</p><div className="mt-4 space-y-3.5">{[["Patient & family experience", "See permitted trends, adherence prompts and care instructions."], ["Care manager work queue", "Track assigned patients, exceptions, acknowledgments and follow-up tasks."], ["Physician oversight", "Review clinical context and decide whether escalation or treatment changes are appropriate."], ["Clinic, kiosk and hub continuity", "Link remote readings with visits and diagnostic reports where interoperable."]].map(([title, text]) => <div key={title}><h3 className="font-franklin text-[16px] font-semibold !text-white sm:text-[17px]">{title}</h3><p className="mt-1 text-[11px] leading-[1.7] text-white/95 sm:text-[12px]">{text}</p></div>)}</div></div>
+          <Reveal dir="right"><div className="rounded-[16px] bg-[#45588f]/95 p-5 text-white shadow-[0_8px_22px_rgba(20,31,67,.2)] sm:p-6"><h3 className="font-franklin text-[18px] font-semibold !text-white sm:text-[20px]">Illustrative care-team worklist</h3><p className="mt-2 text-[11px] text-white/90 sm:text-[12px]">Demonstration interface with fictional patients and statuses.</p><div className="mt-5 space-y-2.5">{[["Patient A · Cardiac trend review", "Review", "text-orange-300"], ["Patient B · CGM follow-up", "Scheduled", "text-emerald-300"], ["Patient C · BP log check", "Reviewed", "text-emerald-300"], ["Patient D · Device disconnected", "Contact", "text-orange-300"]].map(([label, status, tone]) => <div key={label} className="flex min-h-10 items-center justify-between gap-3 rounded-[10px] bg-[#393568] px-3.5 py-2 text-[11px] sm:px-4 sm:text-[12px]"><span>{label}</span><span className={`shrink-0 font-semibold ${tone}`}>{status}</span></div>)}</div><p className="mt-5 text-[10px] leading-[1.7] text-white/90 sm:text-[11px]">An alert workflow is not an emergency response service. Monitoring coverage, response times and escalation responsibility must be contractually defined.</p></div></Reveal>
+        </div>
       </div></Container>
     </Section>
 
@@ -116,14 +134,29 @@ export default function HealthConnect360Page() {
       </Container>
     </Section>
 
-    <Section className="bg-slate-50">
-      <Container><SectionTitle center eyebrow="The Connected-Care Layer" title="Care pathways for every setting." />
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">{[["Home-based chronic care", "Remote follow-up programs for patients whose clinicians recommend longitudinal monitoring."], ["Hospitals & clinics", "Post-discharge follow-up, specialist review and continuity with outpatient services."], ["AI MedConnect hubs", "Connect episodic diagnostic visits with appropriately governed remote monitoring pathways."]].map(([title, text], i) => <Reveal key={title}><article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><span className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-100 text-violet-600">{i === 0 ? <House size={18} /> : i === 1 ? <Plus size={18} /> : <MonitorSmartphone size={18} />}</span><h3 className="mt-3 font-franklin text-[14px] font-semibold text-slate-800">{title}</h3><p className="mt-2 text-[11px] leading-5 text-slate-600">{text}</p></article></Reveal>)}</div>
+    <Section className="bg-white py-8 sm:py-10 lg:py-12">
+      <Container>
+        <div className="mx-auto max-w-[1240px] text-center">
+          <p className="font-open text-[11px] font-semibold uppercase tracking-[0.08em] text-blue-600 sm:text-[12px]">The Connected-Care Layer</p>
+          <h2 className="mt-3 font-franklin text-[23px] font-semibold leading-tight text-slate-950 sm:text-[27px]">From health signals to a coordinated response.</h2>
+        </div>
+        <div className="mx-auto mt-7 grid max-w-[1240px] gap-5 sm:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-8">
+          {[ [House, "Home-based chronic care", "Remote follow-up programs for patients whose clinicians recommend longitudinal monitoring."], [Plus, "Hospitals & clinics", "Post-discharge follow-up, specialist review and continuity with outpatient services."], [MonitorSmartphone, "AI MedConnect hubs", "Connect episodic diagnostic visits with appropriately governed remote monitoring pathways."] ].map(([Icon, title, text]) => {
+            const CardIcon = Icon as typeof House;
+            return <Reveal key={title as string} className="h-full"><article className="h-full min-h-[184px] rounded-[17px] border border-slate-200/90 bg-white p-4 shadow-[0_2px_8px_rgba(15,23,42,.12),inset_0_1px_3px_rgba(15,23,42,.04)] sm:min-h-[204px] sm:p-[18px]"><span className="flex h-11 w-11 items-center justify-center rounded-[9px] bg-[#f0e9ff] text-cyan-500"><CardIcon size={22} strokeWidth={2.8} /></span><h3 className="mt-3 font-franklin text-[17px] font-medium text-slate-700 sm:text-[18px]">{title as string}</h3><p className="mt-2.5 text-[11px] leading-[1.75] text-slate-600 sm:text-[11.5px]">{text as string}</p></article></Reveal>;
+          })}
+        </div>
       </Container>
     </Section>
 
-    <Section>
-      <Container><div className="grid gap-6 rounded-[26px] bg-[#101a32] bg-cover bg-center p-5 text-white sm:p-8 lg:grid-cols-[.8fr_1.2fr] lg:p-10" style={{ backgroundImage: `linear-gradient(100deg,rgba(11,20,40,.95),rgba(22,25,62,.82)),url(${IMG.techFuture})` }}><div><Eyebrow light>Partner with TELTH</Eyebrow><h2 className="mt-3 font-franklin text-2xl font-semibold !text-white">Build a connected-care program with HealthConnect 360.</h2><p className="mt-3 text-[12px] leading-5 text-slate-200">For hospitals, clinics, care networks, medical-device manufacturers, channel partners and distributors exploring wearable monitoring integrated with TELTH’s Care@Home ecosystem.</p><p className="mt-4 text-[12px] leading-5 text-slate-200">Phone: +91 7904877505<br />Email: info@mytelth.com<br />Website: mytelth.com</p></div><TechnologyEnquiryForm title="Request a discussion" buttonLabel="Send" enquiryType="Technology / MedPreneur" solutionOptions={["HealthConnect 360", "HealthGuard AI devices", "Care@Home monitoring", "Device integration"]} /></div></Container>
+    <Section className="bg-white pb-14 pt-0 sm:pb-16 lg:pb-[72px]">
+      <Container><div className="relative mx-auto max-w-[1012px] overflow-hidden rounded-[25px] bg-[linear-gradient(115deg,#4563a2_0%,#83b2f3_48%,#7eacf0_72%,#38568f_100%)] p-6 text-white sm:p-8 lg:p-10">
+        <span aria-hidden="true" className="pointer-events-none absolute -left-8 -top-10 h-24 w-24 rounded-full border border-white/20" /><span aria-hidden="true" className="pointer-events-none absolute -bottom-10 -right-8 h-24 w-24 rounded-full border border-white/20" />
+        <div className="relative grid items-center gap-6 lg:grid-cols-[.9fr_1.1fr] lg:gap-8">
+          <div className="rounded-[23px] border border-white/30 bg-white/20 p-5 text-[#102d50] backdrop-blur-sm sm:p-6 lg:p-5"><p className="font-franklin text-[11px] font-semibold uppercase tracking-[0.12em]">Partner with TELTH</p><h2 className="mt-4 max-w-[390px] font-franklin text-[25px] font-semibold leading-[1.4] text-[#102d50] sm:text-[27px]">Build a connected-care program with HealthConnect 360.</h2><p className="mt-5 max-w-[410px] text-[14px] leading-[1.4] text-[#102d50] sm:text-[15px]">For hospitals, clinics, care networks, medical-device manufacturers, channel partners and distributors exploring wearable monitoring integrated with TELTH’s Care@Home ecosystem.</p><p className="mt-5 space-y-1 text-[14px] leading-6 text-[#102d50] sm:text-[15px]"><span className="block"><strong>Phone:</strong> +91 7904877505</span><span className="block"><strong>Email:</strong> info@mytelth.com</span><span className="block"><strong>Website:</strong> mytelth.com</span></p></div>
+          <TechnologyEnquiryForm title="Request a demonstration" buttonLabel="Send" enquiryType="Technology / MedPreneur" solutionOptions={["HealthConnect 360", "HealthGuard AI devices", "Care@Home monitoring", "Device integration"]} />
+        </div>
+      </div></Container>
     </Section>
   </>;
 }

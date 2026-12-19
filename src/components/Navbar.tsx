@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ChevronDown, Menu, X, Smartphone, Stethoscope, UserCheck } from "lucide-react";
 import { LOGIN_LINKS, NAV, ROUTES, isExternal } from "../lib/links";
-import SiteSearch from "./SiteSearch";
 import logo from "../assets/telth-logo-name.png";
 
 const LOGIN_ICONS = [Smartphone, Stethoscope, UserCheck];
@@ -83,7 +82,7 @@ function LoginMenu({ onNavigate }: { onNavigate?: () => void }) {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className="btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-brand-bright px-6 font-franklin text-[14px] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(11,95,255,.8)] hover:shadow-[0_12px_26px_-8px_rgba(11,95,255,.9)]"
+        className="btn inline-flex min-h-[42px] items-center gap-1.5 rounded-[9px] bg-brand-bright px-5 font-franklin text-[14px] font-semibold text-white shadow-sm hover:bg-brand-dark"
       >
         Log in
         <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -130,7 +129,6 @@ function LoginMenu({ onNavigate }: { onNavigate?: () => void }) {
 export default function Navbar() {
   const [drawer, setDrawer] = useState(false);
   const [devicesOpen, setDevicesOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -139,38 +137,26 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
-
-  useEffect(() => {
     document.body.style.overflow = drawer ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [drawer]);
 
-  // Header is transparent with a fixed height of 78px (mobile) / 82px (sm+).
-  // Hero sections pull up under it with `-mt-[78px] pt-[78px] sm:-mt-[82px] sm:pt-[82px]`
-  // so their background covers the navbar.
   return (
-    <header className="sticky top-0 z-50 min-h-[78px] px-3 pt-3 sm:min-h-[82px] sm:px-5 sm:pt-4">
+    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur-xl">
       <div
-        className={`mx-auto flex max-w-[1332px] items-center justify-between gap-4 rounded-full border border-sky-200/70 px-4 py-2.5 backdrop-blur-xl transition-shadow duration-300 sm:px-6 lg:px-8 ${
-          scrolled ? "bg-white/90 shadow-[0_14px_34px_-16px_rgba(15,23,42,.35)]" : "bg-sky-50/90"
-        }`}
+        className="mx-auto flex min-h-[72px] max-w-[1800px] items-center justify-between gap-4 px-5 py-3 sm:min-h-[80px] sm:px-8 lg:min-h-[104px] lg:px-[52px] lg:py-3"
       >
         <Link to={ROUTES.home} aria-label="Telth – home" className="flex-none transition-transform hover:scale-[1.03]">
           <img 
             src={logo}
             alt="Telth logo"
-            className="h-9 w-auto sm:h-10"
+            className="h-9 w-auto sm:h-10 lg:h-[38px]"
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-6 xl:gap-10 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 xl:gap-6 2xl:gap-[34px] lg:flex">
           {NAV.map((n) => n.label === "Devices" ? (
             <DevicesMenu key={n.to} />
           ) : (
@@ -179,7 +165,7 @@ export default function Navbar() {
               to={n.to}
               end
               className={({ isActive }) =>
-                `nav-link font-franklin text-[15px] font-medium transition-colors ${isActive ? "text-ink" : "text-[#576689] hover:text-ink"}`
+                `nav-link whitespace-nowrap font-franklin text-[14px] font-medium transition-colors xl:text-[15px] 2xl:text-[16px] ${isActive ? "text-black" : "text-[#b7b7b7] hover:text-ink"}`
               }
             >
               {n.label}
@@ -188,9 +174,10 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <SiteSearch />
           <div className="hidden lg:block">
-            <LoginMenu />
+            <Link to={ROUTES.ecosystem} className="inline-flex min-h-[46px] items-center justify-center rounded-[12px] bg-[#0b5fff] px-5 font-franklin text-[14px] font-semibold text-white shadow-none transition-colors hover:bg-[#084ed1] xl:min-h-[48px] xl:px-5 xl:text-[16px]">
+              Explore Our Ecosystem
+            </Link>
           </div>
           <button
             type="button"
@@ -253,20 +240,7 @@ export default function Navbar() {
               {n.label}
             </NavLink>
           ))}
-          <div className="mt-2 border-t border-slate-100 px-1 pt-3">
-            <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-[0.12em] text-muted">Log in</p>
-            {LOGIN_LINKS.map((l) =>
-              isExternal(l.to) ? (
-                <a key={l.label} href={l.to} target="_blank" rel="noopener noreferrer" className="block rounded-2xl px-4 py-3 text-[15px] font-semibold text-ink hover:bg-soft">
-                  {l.label}
-                </a>
-              ) : (
-                <Link key={l.label} to={l.to} className="block rounded-2xl px-4 py-3 text-[15px] font-semibold text-ink hover:bg-soft">
-                  {l.label}
-                </Link>
-              )
-            )}
-          </div>
+          <Link to={ROUTES.ecosystem} className="mt-3 inline-flex min-h-12 items-center justify-center rounded-2xl bg-[#0b5fff] px-5 font-franklin text-[15px] font-semibold text-white">Explore Our Ecosystem</Link>
         </nav>
       </div>
     </header>

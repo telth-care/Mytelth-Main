@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { CalendarDays, ClipboardCheck, Clock, FileText, Home as HomeIcon, Smartphone, Stethoscope, Users, Wallet, Check, ShieldCheck, Layers, Eye, Search, ArrowRight, type LucideIcon } from "lucide-react";
+import { Activity, CalendarDays, ClipboardCheck, Clock, FileText, Home as HomeIcon, Plus, Smartphone, Stethoscope, Users, Umbrella, Wallet, Check, ShieldCheck, Layers, Eye, Search, Sparkles, ArrowRight, type LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Btn, Container, Eyebrow, Reveal, Section, SectionTitle, Split } from "../components/ui";
 import { IMG } from "../assets/slots";
@@ -289,11 +289,11 @@ export default function TDocScreen() {
             </Reveal>
           </div>
           <Reveal dir="zoom" delay={150}>
-            <div className="img-zoom overflow-hidden rounded-[24px] shadow-lift">
+            <div className="relative overflow-visible rounded-[24px]">
               {heroArtworkFailed ? (
                 <div role="img" aria-label="Care@Community, Care@Digital and Care@Home illustration placeholder" className="flex aspect-[1.65] w-full items-center justify-center rounded-[24px] bg-[radial-gradient(ellipse_at_20%_25%,rgba(37,99,235,.18),transparent_40%),radial-gradient(ellipse_at_80%_75%,rgba(124,58,237,.15),transparent_40%),linear-gradient(135deg,#eff6ff,#f8fafc)] px-8 text-center text-sm font-medium text-slate-500">Care@Community · Care@Digital · Care@Home</div>
               ) : (
-                <img src={IMG.tdocHome} alt="Care@Community, Care@Digital and Care@Home with Telth" onError={() => setHeroArtworkFailed(true)} className="w-full" />
+                <img src={IMG.tdocHome} alt="Care@Community, Care@Digital and Care@Home with Telth" onError={() => setHeroArtworkFailed(true)} className="block h-auto w-full" />
               )}
             </div>
           </Reveal>
@@ -309,10 +309,10 @@ export default function TDocScreen() {
       </Section>
 
       {/* UPDATED: Care Families Section - Image Based Colour Design */}
-      <Section tone="soft">
+      <Section tone="soft" className="!pb-4 sm:!pb-5 lg:!pb-6">
         <Container>
           <SectionTitle center eyebrow="Care Families" title={<>Explore the <span className="text-brand">TELTH</span> care plan</>} text="Four care families help organize the different patient journeys you may support." />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mx-auto mt-12 grid max-w-[1080px] gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {FAMILIES.map(([n, t, tag, d], i) => {
               const themes = [
                 { bg: "bg-[#f0eaff]", border: "border-[#e4d9ff]", title: "text-purple-950", tag: "text-purple-600", desc: "text-slate-600", icon: "text-purple-500" },
@@ -321,19 +321,19 @@ export default function TDocScreen() {
                 { bg: "bg-[#fff7e6]", border: "border-[#f7e8c5]", title: "text-amber-950", tag: "text-amber-700", desc: "text-slate-600", icon: "text-amber-600" },
               ];
               const theme = themes[i % themes.length];
-              const Icon = [HomeIcon, Layers, Eye][i] || HomeIcon;
+              const Icon = [Umbrella, Activity, Sparkles, Plus][i] || HomeIcon;
 
               return (
                 <Reveal key={t} delay={i * 90} className="h-full">
-                  <div className={`card-hover relative h-full overflow-hidden rounded-[20px] border ${theme.border} ${theme.bg} p-6 shadow-card`}>
-                    {/* Decorative number in background */}
-                    {/* <span className={`pointer-events-none absolute -right-2 -top-2 font-franklin text-[80px] font-bold leading-none opacity-10 ${theme.title}`}>{n}</span> */}
+                  <div className={`card-hover relative h-full min-h-[198px] overflow-hidden rounded-[22px] border ${theme.border} ${theme.bg} p-6 shadow-card`}>
+                    <span aria-hidden="true" className={`pointer-events-none absolute -right-1 -top-2 font-serif text-[62px] font-normal leading-none opacity-[0.045] ${theme.title}`}>{n}</span>
+                    <span className={`absolute right-6 top-8 text-[10px] font-medium tracking-[0.12em] ${theme.tag}`}>{n}</span>
                     
                     <div className="relative z-10">
-                      <Icon className={`h-6 w-6 ${theme.icon}`} />
-                      <p className={`mt-4 text-[11.5px] font-bold uppercase tracking-wider ${theme.tag}`}>{t}</p>
-                      <h3 className={`mt-1 text-[18px] font-bold ${theme.title}`}>{tag}</h3>
-                      <p className={`mt-3 text-[12.5px] leading-[1.7] ${theme.desc}`}>{d}</p>
+                      <span className={`flex h-7 w-7 items-center justify-center rounded-full ${theme.tag} bg-white/55`}><Icon className="h-3.5 w-3.5" strokeWidth={1.8} /></span>
+                      <p className={`mt-4 text-[9px] font-medium uppercase tracking-[0.12em] ${theme.tag}`}>{t}</p>
+                      <h3 className={`mt-1 font-serif text-[15px] font-normal ${theme.title}`}>{tag}</h3>
+                      <p className={`mt-3 text-[12px] leading-[1.7] ${theme.desc}`}>{d}</p>
                     </div>
                   </div>
                 </Reveal>
@@ -344,33 +344,33 @@ export default function TDocScreen() {
       </Section>
 
       {/* care plan opportunity finder */}
-      <Section tone="soft">
+      <Section tone="soft" className="!pt-4 sm:!pt-5 lg:!pt-6">
         <Container>
-          <div className="mx-auto max-w-[1080px] rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-[0_16px_50px_-38px_rgba(15,23,42,.35)] sm:p-8 lg:p-10">
+          <div className="mx-auto max-w-[1080px] rounded-[24px] border border-slate-200/80 bg-white p-6 shadow-[0_16px_50px_-38px_rgba(15,23,42,.35)] sm:p-8 lg:p-8">
             <div className="flex items-start gap-4">
-              <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-violet-50 text-violet-600"><Search className="h-5 w-5" aria-hidden="true"/></span>
+              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-violet-50 text-violet-600"><Search className="h-4 w-4" aria-hidden="true"/></span>
               <div>
-                <h2 className="font-franklin text-[20px] font-semibold text-ink sm:text-[23px]">Find care-plan opportunities</h2>
-                <p className="mt-1 text-[13px] leading-relaxed text-muted">Choose a service and location to explore care-plan opportunities in this preview.</p>
+                <h2 className="font-franklin text-[18px] font-normal text-ink sm:text-[20px]">Find care-plan opportunities</h2>
+                <p className="mt-1 text-[13px] leading-relaxed text-muted">Choose a service and location to see the care-plan opportunities available in this prototype.</p>
               </div>
             </div>
             <div className="mt-6 grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end">
               <label className="block">
                 <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Service type</span>
-                <select value={selectedFamily} onChange={(e) => { setSelectedFamily(e.target.value); setShowCarePlans(false); }} className="h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-[13px] text-slate-700 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10">
+                <select value={selectedFamily} onChange={(e) => { setSelectedFamily(e.target.value); setShowCarePlans(false); }} className="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-[13px] text-slate-700 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10">
                   <option value="">Choose a service</option>
                   {FAMILIES.map(([, , tag]) => <option key={tag} value={tag}>{tag}</option>)}
                 </select>
               </label>
               <label className="block">
                 <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Tamil Nadu location</span>
-                <select value={selectedCity} onChange={(e) => { setSelectedCity(e.target.value); setShowCarePlans(false); }} className="h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-[13px] text-slate-700 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10">
+                <select value={selectedCity} onChange={(e) => { setSelectedCity(e.target.value); setShowCarePlans(false); }} className="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-[13px] text-slate-700 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10">
                   <option value="">Choose a city</option>
                   {CARE_PLAN_CITIES.map((city) => <option key={city} value={city}>{city}</option>)}
                 </select>
               </label>
-              <button type="button" onClick={() => setShowCarePlans(true)} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-[13px] font-bold text-white transition hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
-                Show Plans <ArrowRight className="h-4 w-4" aria-hidden="true"/>
+              <button type="button" onClick={() => setShowCarePlans(true)} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-[13px] font-bold text-white transition hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+                Show Plans
               </button>
             </div>
             {showCarePlans && (
