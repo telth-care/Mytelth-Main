@@ -14,6 +14,8 @@ export const EXTERNAL = {
 
 export const ROUTES = {
   home: "/",
+  resources: "/resources",
+  resourcesLogin: "/resources/login",
   about: "/about",
   ecosystem: "/ecosystem",
   technology: "/technology",

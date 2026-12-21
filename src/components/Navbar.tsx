@@ -175,8 +175,8 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2">
           <div className="hidden lg:block">
-            <Link to={ROUTES.ecosystem} className="inline-flex min-h-[46px] items-center justify-center rounded-[12px] bg-[#0b5fff] px-5 font-franklin text-[14px] font-semibold text-white shadow-none transition-colors hover:bg-[#084ed1] xl:min-h-[48px] xl:px-5 xl:text-[16px]">
-              Explore Our Ecosystem
+            <Link to={ROUTES.resourcesLogin} className="inline-flex min-h-[46px] items-center justify-center rounded-[12px] bg-[#0b5fff] px-5 font-franklin text-[14px] font-semibold text-white shadow-none transition-colors hover:bg-[#084ed1] xl:min-h-[48px] xl:px-5 xl:text-[16px]">
+              Our Resources
             </Link>
           </div>
           <button
@@ -240,7 +240,7 @@ export default function Navbar() {
               {n.label}
             </NavLink>
           ))}
-          <Link to={ROUTES.ecosystem} className="mt-3 inline-flex min-h-12 items-center justify-center rounded-2xl bg-[#0b5fff] px-5 font-franklin text-[15px] font-semibold text-white">Explore Our Ecosystem</Link>
+          <Link to={ROUTES.resourcesLogin} className="mt-3 inline-flex min-h-12 items-center justify-center rounded-2xl bg-[#0b5fff] px-5 font-franklin text-[15px] font-semibold text-white">Our Resources</Link>
         </nav>
       </div>
     </header>

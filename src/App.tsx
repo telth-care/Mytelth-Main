@@ -27,10 +27,13 @@ import CmApplicationFormScreen from "./pages/CmApplicationFormScreen";
 import BookOrientationScreen from "./pages/BookOrientationScreen";
 import EnquirySubmittedScreen from "./pages/EnquirySubmittedScreen";
 import LegalPage from "./pages/LegalPage";
+import { ResourcesDashboardPage, ResourcesLoginPage } from "./pages/ResourcesPortal";
 
 export default function App() {
   return (
     <Routes>
+        <Route path={R.resourcesLogin} element={<ResourcesLoginPage />} />
+        <Route path={R.resources} element={<ResourcesDashboardPage />} />
         <Route element={<Layout />}>
           <Route path={R.home} element={<HomePage />} />
           <Route path={R.about} element={<AboutUsPage />} />

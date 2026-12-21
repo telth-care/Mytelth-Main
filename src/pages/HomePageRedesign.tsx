@@ -508,7 +508,7 @@ export default function HomePageRedesign() {
                 Explore the TELTH ecosystem, discover our technologies, or<br className="hidden sm:block" /> connect with us to explore a partnership.
               </p>
               <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6 lg:mt-8">
-                <Btn to={ROUTES.ecosystem} className="!min-h-[62px] !rounded-[14px] !bg-[#0b5fff] !px-8 !text-[16px] !shadow-none hover:!bg-[#084ed1] sm:!min-h-[80px] sm:!min-w-[320px] sm:!text-[20px] lg:!min-h-[64px] lg:!min-w-[256px] lg:!text-[16px]">Explore Our Ecosystem</Btn>
+                <Btn to={ROUTES.resourcesLogin} className="!min-h-[62px] !rounded-[14px] !bg-[#0b5fff] !px-8 !text-[16px] !shadow-none hover:!bg-[#084ed1] sm:!min-h-[80px] sm:!min-w-[320px] sm:!text-[20px] lg:!min-h-[64px] lg:!min-w-[256px] lg:!text-[16px]">Our Resources</Btn>
                 <Btn to={ROUTES.partnership} variant="white" className="!min-h-[62px] !rounded-[14px] !px-8 !text-[16px] !font-medium !text-[#0b5fff] !shadow-none sm:!min-h-[80px] sm:!min-w-[260px] sm:!text-[20px] lg:!min-h-[64px] lg:!min-w-[208px] lg:!text-[16px]">Work With Telth</Btn>
               </div>
             </Reveal>
