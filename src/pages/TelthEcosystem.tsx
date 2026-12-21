@@ -8,7 +8,7 @@ import suiteTCarePayImage from "../assets/Container-3.png";
 import suiteTMartImage from "../assets/Container-4.png";
 import suiteGoldRewardsImage from "../assets/Container-1.png";
 import suiteNatlifeImage from "../assets/Container-5.png";
-import tDocCardArtwork from "../assets/T doc.png";
+import tDocCardArtwork from "../assets/T DOC.png";
 import tCareCardArtwork from "../assets/T care.png";
 import cmCcmCardArtwork from "../assets/CMCCM.png";
 import telthMartCardArtwork from "../assets/Telth mart.png";
