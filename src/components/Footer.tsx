@@ -25,9 +25,9 @@ export default function Footer() {
             {[
               { label: "X", href: EXTERNAL.x, Icon: Twitter },
               { label: "LinkedIn", href: EXTERNAL.linkedin, Icon: Linkedin },
-              { label: "Instagram", href: "https://www.instagram.com", Icon: Instagram },
-              { label: "YouTube", href: "https://www.youtube.com", Icon: Youtube },
-              { label: "Facebook", href: "https://www.facebook.com", Icon: Facebook },
+              { label: "Instagram", href: "https://www.instagram.com/telth_healthcare/", Icon: Instagram },
+              { label: "YouTube", href: "https://www.youtube.com/@Telth-care", Icon: Youtube },
+              { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61594952639658", Icon: Facebook },
             ].map(({ label, href, Icon }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Telth on ${label}`}
                 className="flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/10 bg-white/[0.07] text-slate-100 transition-all hover:-translate-y-0.5 hover:bg-white/20">

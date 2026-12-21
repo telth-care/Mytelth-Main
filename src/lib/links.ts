@@ -7,8 +7,8 @@ export const EXTERNAL = {
   playstore: "https://play.google.com/store/apps",
   tmart: "https://t-mart.myshopify.com",
   natlife: "https://natlife.myshopify.com",
-  x: "https://x.com",
-  linkedin: "https://www.linkedin.com",
+  x: "https://x.com/Telth_",
+  linkedin: "https://www.linkedin.com/in/telth-healthcare-1942b531/",
   zohoRecruit: "https://mytelth.zohorecruit.in/jobs/Telth-career-portal?",
 } as const;
 
