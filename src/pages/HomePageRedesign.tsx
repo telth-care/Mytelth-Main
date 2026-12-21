@@ -37,7 +37,7 @@ import communityFamilyArtwork from "../assets/Rectangle 376.png";
 import personalMonitoringArtwork from "../assets/Rectangle 375.png";
 import connectedWearableArtwork from "../assets/Rectangle 374.png";
 import modernHomecareArtwork from "../assets/Modern Homecare Consultation with Smart Medical Kit 1.png";
-import carePlanArtwork from "../assets/care plan.png";
+import carePlanArtwork from "../assets/Care plan.png";
 import journeyAnimation from "../assets/undefined - Imgur.gif";
 import integratedResponseArtwork from "../assets/Group 732.png";
 import fourPillarsBackground from "../assets/Component 92.png";
